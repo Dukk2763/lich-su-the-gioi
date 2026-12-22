@@ -943,7 +943,7 @@ export const GlobalAtlasView: React.FC<GlobalAtlasViewProps> = ({
           </div>
         )}
 
-        <div ref={mapContainerRef} className="w-full h-[540px] sm:h-[620px] z-0" />
+        <div ref={mapContainerRef} className="w-full h-[340px] sm:h-[520px] lg:h-[620px] z-0" />
 
         {/* Scale Color Legend */}
         <div className="absolute bottom-4 left-4 z-[400] rounded-xl bg-slate-950/90 backdrop-blur-md border border-slate-700/80 p-3 text-xs text-slate-200 shadow-xl pointer-events-none">

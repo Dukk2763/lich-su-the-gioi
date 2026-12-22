@@ -17,11 +17,17 @@
     --accent-brass-soft: rgba(200, 157, 78, 0.14);
   }
 
+  html, body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: var(--surface-page);
     color: #eceae4;
-    overflow-x: hidden;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1, h2, h3, .font-serif-display {
@@ -442,6 +448,50 @@ html.theme-parchment .leaflet-popup-content-wrapper,
 html.theme-parchment .leaflet-popup-content-wrapper * {
   background-color: #181715 !important;
   color: #f8fafc !important;
+}
+
+/* ==========================================================================
+   MOBILE & TABLET RESPONSIVE POLISH (320px -> 1024px+)
+   ========================================================================== */
+@media (max-width: 639px) {
+  /* Prevent iOS Safari auto-zoom when focusing inputs */
+  input[type="text"],
+  input[type="search"],
+  input[type="number"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Keep Leaflet popups & tooltips safely inside narrow mobile viewports */
+  .leaflet-popup-content-wrapper {
+    max-width: calc(100vw - 44px) !important;
+  }
+
+  .leaflet-popup-content {
+    margin: 10px 12px !important;
+    max-width: calc(100vw - 68px) !important;
+    overflow-wrap: break-word;
+  }
+
+  .country-vector-tooltip {
+    max-width: calc(100vw - 48px) !important;
+    white-space: normal !important;
+  }
+
+  /* Comfortable spacing inside full-screen dialogs on phones */
+  [role="dialog"] {
+    padding: 0.5rem !important;
+  }
+
+  [role="dialog"] > div {
+    border-radius: 0.75rem !important;
+  }
+}
+
+/* Smooth momentum touch scrolling for horizontal strips & tables */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
 }
 
 /* ==========================================================================

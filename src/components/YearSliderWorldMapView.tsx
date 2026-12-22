@@ -798,7 +798,7 @@ export const YearSliderWorldMapView: React.FC<YearSliderWorldMapViewProps> = ({
 
         <div
           ref={mapContainerRef}
-          className="w-full h-[460px] sm:h-[530px] z-0"
+          className="w-full h-[320px] sm:h-[460px] lg:h-[530px] z-0"
         />
       </div>
 

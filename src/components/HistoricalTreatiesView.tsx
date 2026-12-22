@@ -473,7 +473,7 @@ export const HistoricalTreatiesView: React.FC<HistoricalTreatiesViewProps> = ({
           </div>
         </div>
 
-        <div ref={mapContainerRef} className="w-full h-[430px] sm:h-[500px] z-0" />
+        <div ref={mapContainerRef} className="w-full h-[320px] sm:h-[460px] lg:h-[500px] z-0" />
       </div>
 
       {/* Detailed Treaty Dossier */}

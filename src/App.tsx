@@ -1460,7 +1460,7 @@ export function App() {
       {/* Compact Editorial Masthead & 2-Tier Navigation */}
       <header className="sticky top-0 z-40 border-b border-stone-800/90 bg-[#121110]/95 backdrop-blur-md">
         {/* Tier 1: Masthead, Search & Utilities */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-3">
           {/* Left: Editorial Wordmark */}
           <a
             href="/chien-tranh"
@@ -1609,7 +1609,7 @@ export function App() {
           aria-label="Danh mục chính"
           className="border-t border-stone-800/80 bg-[#141311]"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto [scrollbar-width:none]">
+          <div className="max-w-7xl mx-auto px-2 sm:px-6 flex items-center gap-0.5 sm:gap-1 overflow-x-auto touch-pan-x [scrollbar-width:none] [-webkit-overflow-scrolling:touch]">
             {NAV_GROUPS.map((group) => {
               const isCurrentGroup = group.id === activeGroup.id;
               return (
@@ -1640,7 +1640,7 @@ export function App() {
 
         {/* Tier 2B: Sub-modules of Active Editorial Section */}
         <div className="border-t border-stone-800/60 bg-[#100f0e]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center gap-1 overflow-x-auto [scrollbar-width:none]">
+          <div className="max-w-7xl mx-auto px-2.5 sm:px-6 py-1.5 flex items-center gap-1 overflow-x-auto touch-pan-x [scrollbar-width:none] [-webkit-overflow-scrolling:touch]">
             {activeGroup.items.map((item) => {
               const active = isNavEntryActive(item);
               return (
@@ -1676,10 +1676,10 @@ export function App() {
           </div>
         </div>
 
-        {/* Optional Full 34-Module Editorial Directory Drawer */}
+        {/* Optional Full Editorial Directory Drawer (Scrollable on Mobile & Tablet) */}
         {isDirectoryOpen && (
-          <div className="border-t border-stone-800 bg-[#131210] shadow-2xl">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <div className="border-t border-stone-800 bg-[#131210] shadow-2xl max-h-[75dvh] overflow-y-auto overscroll-contain">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
               {NAV_GROUPS.map((group) => (
                 <div key={group.id} className="space-y-2">
                   <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-400/90 border-b border-stone-800 pb-1.5">
@@ -1765,7 +1765,7 @@ export function App() {
       )}
 
       {/* Main Active Module Content (Lazy Code-Split Modules) */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
         <ModuleErrorBoundary
           resetKey={activeTab}
           moduleLabel={TAB_TITLES[activeTab]}

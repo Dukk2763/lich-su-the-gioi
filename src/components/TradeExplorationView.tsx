@@ -517,7 +517,7 @@ export const TradeExplorationView: React.FC<TradeExplorationViewProps> = ({
           </div>
         </div>
 
-        <div ref={mapContainerRef} className="w-full h-[450px] sm:h-[520px] z-0" />
+        <div ref={mapContainerRef} className="w-full h-[320px] sm:h-[460px] lg:h-[520px] z-0" />
 
         {/* Map Legend Footer */}
         <div className="px-4 sm:px-5 py-2.5 bg-slate-950/90 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
