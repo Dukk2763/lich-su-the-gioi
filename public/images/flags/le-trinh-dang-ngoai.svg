@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 60">
+  <rect width="90" height="60" fill="#eab308"/>
+  <rect x="3.5" y="3.5" width="83" height="53" fill="none" stroke="#991b1b" stroke-width="3.5"/>
+  <circle cx="45" cy="30" r="19" fill="#991b1b" stroke="#fef08a" stroke-width="1.8"/>
+  <text x="45" y="36" font-family="serif" font-size="16" font-weight="bold" fill="#fef08a" text-anchor="middle">黎鄭</text>
+</svg>

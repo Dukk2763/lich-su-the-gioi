@@ -1,0 +1,10 @@
+{
+  "name": "Đại Biên Niên Sử Thế Giới",
+  "short_name": "Biên Niên Sử",
+  "description": "Bách khoa lịch sử 242 quốc gia, bản đồ chiến sự, danh tướng, phả hệ vương triều và văn học kinh điển (3.300.000 TCN – 12/2026).",
+  "start_url": "/chien-tranh",
+  "display": "standalone",
+  "background_color": "#0e0e0d",
+  "theme_color": "#121110",
+  "lang": "vi"
+}

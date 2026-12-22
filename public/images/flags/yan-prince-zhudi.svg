@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120">
+    <rect width="180" height="120" fill="#1e1b4b"/>
+    <rect x="6" y="6" width="168" height="108" fill="none" stroke="#f59e0b" stroke-width="3.5"/>
+    <circle cx="90" cy="60" r="36" fill="#312e81" stroke="#fbbf24" stroke-width="2.5"/>
+    <text x="90" y="73" font-family="serif" font-size="32" font-weight="bold" fill="#fde047" text-anchor="middle">燕靖難</text>
+  </svg>

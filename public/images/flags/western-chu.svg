@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 60">
+  <rect width="90" height="60" fill="#18181b"/>
+  <rect x="4" y="4" width="82" height="52" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+  <circle cx="45" cy="30" r="19" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <text x="45" y="38" font-family="serif" font-size="24" font-weight="bold" fill="#f87171" text-anchor="middle">楚</text>
+</svg>

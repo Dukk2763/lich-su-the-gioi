@@ -1,0 +1,493 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Be Vietnam Pro', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    --font-serif: 'Noto Serif', Georgia, 'Times New Roman', serif;
+    --font-mono: 'JetBrains Mono', Consolas, monospace;
+
+    /* Editorial Archival Dark Palette (Warm Obsidian & Antique Brass) */
+    --surface-page: #0e0e0d;
+    --surface-panel: #151412;
+    --surface-elevated: #1c1b18;
+    --surface-subtle: #111110;
+    --border-hairline: #2a2824;
+    --border-strong: #3c3830;
+    --accent-brass: #c89d4e;
+    --accent-brass-soft: rgba(200, 157, 78, 0.14);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--surface-page);
+    color: #eceae4;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ==========================================================================
+   EDITORIAL SURFACE HARMONIZATION (De-AI Dark Mode Polish)
+   Softens legacy AI-template gradients, neon borders, and oversized pill radii
+   across all 34 modules into a cohesive museum/atlas visual language.
+   ========================================================================== */
+html:not(.theme-parchment) [class*="bg-gradient-to-br"][class*="from-[#"] {
+  background-image: none !important;
+  background-color: var(--surface-panel) !important;
+}
+
+html:not(.theme-parchment) [class*="bg-gradient-to-b"][class*="from-[#"] {
+  background-image: linear-gradient(180deg, #171614 0%, #121110 100%) !important;
+}
+
+html:not(.theme-parchment) [class*="bg-[#08"],
+html:not(.theme-parchment) [class*="bg-[#09"],
+html:not(.theme-parchment) [class*="bg-[#0a"],
+html:not(.theme-parchment) [class*="bg-[#0b"],
+html:not(.theme-parchment) [class*="bg-[#0c"],
+html:not(.theme-parchment) [class*="bg-[#0d"],
+html:not(.theme-parchment) [class*="bg-[#0e"],
+html:not(.theme-parchment) [class*="bg-[#10"],
+html:not(.theme-parchment) [class*="bg-[#11"],
+html:not(.theme-parchment) [class*="bg-[#12"],
+html:not(.theme-parchment) [class*="bg-[#13"],
+html:not(.theme-parchment) [class*="bg-[#14"] {
+  background-color: var(--surface-panel);
+}
+
+/* Tone down loud neon-tinted card borders into refined archival hairlines */
+html:not(.theme-parchment) [class*="border-slate-800"] {
+  border-color: var(--border-hairline);
+}
+
+html:not(.theme-parchment) [class*="border-purple-500/3"],
+html:not(.theme-parchment) [class*="border-violet-500/3"],
+html:not(.theme-parchment) [class*="border-indigo-500/3"],
+html:not(.theme-parchment) [class*="border-cyan-500/3"],
+html:not(.theme-parchment) [class*="border-sky-500/3"],
+html:not(.theme-parchment) [class*="border-emerald-500/3"],
+html:not(.theme-parchment) [class*="border-rose-500/3"],
+html:not(.theme-parchment) [class*="border-amber-500/3"] {
+  border-color: var(--border-strong);
+}
+
+/* Replace bubbly rounded-3xl slabs with crisp editorial framing */
+.rounded-3xl {
+  border-radius: 0.875rem !important;
+}
+
+/* Soften heavy drop shadows so cards sit cleanly on the page */
+.shadow-2xl {
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.65) !important;
+}
+
+.shadow-xl {
+  box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Lift muted grays in Dark Mode for crisp WCAG AA legibility on warm obsidian */
+html:not(.theme-parchment) .text-stone-500,
+html:not(.theme-parchment) .text-slate-500 {
+  color: #9c968d;
+}
+
+html:not(.theme-parchment) .text-stone-400,
+html:not(.theme-parchment) .text-slate-400 {
+  color: #b7b1a7;
+}
+
+/* Graceful broken-image suppression for external Wikimedia / museum URLs */
+img.img-fallback-hidden {
+  opacity: 0 !important;
+  background: #1a1917;
+}
+
+/* ==========================================================================
+   60FPS RENDERING & SCROLL OPTIMIZATION UTILITIES
+   ========================================================================== */
+.cv-auto-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
+.cv-compact-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+
+[role="dialog"] {
+  overscroll-behavior: contain;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #111110;
+}
+::-webkit-scrollbar-thumb {
+  background: #33302a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c89d4e;
+}
+
+/* Protect Leaflet tiles, SVG vectors, and Canvas from Tailwind v4 Preflight */
+.leaflet-container {
+  font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif !important;
+}
+
+.leaflet-container img,
+.leaflet-container img.leaflet-tile,
+.leaflet-container svg,
+.leaflet-container canvas {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.country-vector-tooltip {
+  background: rgba(18, 17, 15, 0.94) !important;
+  color: #f3dfb6 !important;
+  border: 1px solid rgba(200, 157, 78, 0.45) !important;
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  padding: 3px 8px !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(18, 17, 15, 0.96) !important;
+  color: #f1efe9 !important;
+  border: 1px solid rgba(200, 157, 78, 0.4) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.8) !important;
+}
+
+.leaflet-popup-tip {
+  background: rgba(18, 17, 15, 0.96) !important;
+  border: 1px solid rgba(200, 157, 78, 0.4) !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: #181715 !important;
+  color: #e7e5e0 !important;
+  border-color: #2f2d28 !important;
+}
+.leaflet-control-zoom a:hover {
+  background-color: #24221e !important;
+  color: #d4a853 !important;
+}
+
+/* Pulse animation for active battle markers */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.war-marker-pulse::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  background: inherit;
+  animation: pulse-ring 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  z-index: -1;
+}
+
+/* Subtle tactical dashed line animation */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.tactical-route-animated {
+  animation: dash-flow 1.4s linear infinite;
+}
+
+/* ==========================================================================
+   SEPIA PARCHMENT READING MODE (Chế độ Giấy Cổ Điển Bảo Tàng)
+   ========================================================================== */
+html.theme-parchment body,
+html.theme-parchment .min-h-screen {
+  background-color: #f4ecdc !important;
+  color: #1f170d !important;
+}
+
+html.theme-parchment header,
+html.theme-parchment nav,
+html.theme-parchment footer {
+  background: #ebe0c9 !important;
+  border-color: #cbb894 !important;
+}
+
+/* Surface cards — EXCLUDE full-bleed image overlays (inset-0) so photos are never covered! */
+html.theme-parchment [class*="bg-[#0"]:not([class*="inset-0"]),
+html.theme-parchment [class*="bg-[#1"]:not([class*="inset-0"]),
+html.theme-parchment [class*="bg-[#2"]:not([class*="inset-0"]),
+html.theme-parchment [class*="from-[#"]:not([class*="inset-0"]) {
+  background-color: #f8f2e4 !important;
+  background-image: none !important;
+  border-color: #d2c09e !important;
+}
+
+/* Keep photo overlays translucent so images remain clearly visible in Sepia mode */
+html.theme-parchment [class*="inset-0"][class*="from-[#"] {
+  background-color: transparent !important;
+  background-image: linear-gradient(
+    to top,
+    rgba(24, 18, 11, 0.72) 0%,
+    rgba(24, 18, 11, 0.12) 55%,
+    transparent 100%
+  ) !important;
+}
+
+html.theme-parchment [class*="bg-slate-950"],
+html.theme-parchment [class*="bg-slate-900"],
+html.theme-parchment [class*="bg-slate-800"],
+html.theme-parchment [class*="bg-stone-950"],
+html.theme-parchment [class*="bg-stone-900"],
+html.theme-parchment [class*="bg-stone-800"] {
+  background-color: #efe5d0 !important;
+  border-color: #cdb995 !important;
+}
+
+/* Convert dark tinted callouts (bg-*-950 / bg-*-900) into soft archival parchment tints */
+html.theme-parchment [class*="bg-amber-950"],
+html.theme-parchment [class*="bg-amber-900"] {
+  background-color: #f3e6cc !important;
+  border-color: #d6b67c !important;
+}
+html.theme-parchment [class*="bg-emerald-950"],
+html.theme-parchment [class*="bg-emerald-900"] {
+  background-color: #e4efe7 !important;
+  border-color: #9ec4ac !important;
+}
+html.theme-parchment [class*="bg-rose-950"],
+html.theme-parchment [class*="bg-rose-900"],
+html.theme-parchment [class*="bg-red-950"] {
+  background-color: #f5e3e5 !important;
+  border-color: #d9a7ae !important;
+}
+html.theme-parchment [class*="bg-sky-950"],
+html.theme-parchment [class*="bg-cyan-950"] {
+  background-color: #e2eef4 !important;
+  border-color: #9ec1d4 !important;
+}
+html.theme-parchment [class*="bg-violet-950"],
+html.theme-parchment [class*="bg-purple-950"],
+html.theme-parchment [class*="bg-indigo-950"] {
+  background-color: #ece6f5 !important;
+  border-color: #bfb0d9 !important;
+}
+
+/* Harmonize dark borders/dividers into warm parchment rules */
+html.theme-parchment [class*="border-stone-800"],
+html.theme-parchment [class*="border-stone-700"],
+html.theme-parchment [class*="border-slate-800"],
+html.theme-parchment [class*="border-slate-700"] {
+  border-color: #cbb894 !important;
+}
+
+/* Form controls & options in Sepia mode */
+html.theme-parchment input,
+html.theme-parchment select,
+html.theme-parchment textarea {
+  color: #1c1308 !important;
+}
+html.theme-parchment input::placeholder,
+html.theme-parchment textarea::placeholder {
+  color: #6b563c !important;
+}
+html.theme-parchment option {
+  background-color: #f8f2e4;
+  color: #1c1308;
+}
+
+html.theme-parchment .text-white,
+html.theme-parchment .text-slate-100,
+html.theme-parchment .text-stone-100 {
+  color: #1c1308 !important;
+}
+
+html.theme-parchment .text-slate-200,
+html.theme-parchment .text-slate-300,
+html.theme-parchment .text-stone-200,
+html.theme-parchment .text-stone-300 {
+  color: #342615 !important;
+}
+
+html.theme-parchment .text-slate-400,
+html.theme-parchment .text-slate-500,
+html.theme-parchment .text-stone-400,
+html.theme-parchment .text-stone-500 {
+  color: #5a462e !important;
+}
+
+html.theme-parchment .text-amber-300,
+html.theme-parchment .text-amber-200,
+html.theme-parchment .text-amber-400,
+html.theme-parchment .text-amber-100,
+html.theme-parchment .text-yellow-200,
+html.theme-parchment .text-yellow-300,
+html.theme-parchment .text-yellow-400,
+html.theme-parchment .text-orange-200,
+html.theme-parchment .text-orange-300,
+html.theme-parchment .text-orange-400 {
+  color: #8a3b04 !important;
+}
+
+html.theme-parchment .text-sky-300,
+html.theme-parchment .text-sky-200,
+html.theme-parchment .text-sky-400,
+html.theme-parchment .text-cyan-300,
+html.theme-parchment .text-cyan-200,
+html.theme-parchment .text-cyan-400,
+html.theme-parchment .text-blue-200,
+html.theme-parchment .text-blue-300,
+html.theme-parchment .text-blue-400 {
+  color: #075985 !important;
+}
+
+html.theme-parchment .text-emerald-300,
+html.theme-parchment .text-emerald-200,
+html.theme-parchment .text-emerald-400,
+html.theme-parchment .text-green-200,
+html.theme-parchment .text-green-300,
+html.theme-parchment .text-green-400,
+html.theme-parchment .text-teal-200,
+html.theme-parchment .text-teal-300,
+html.theme-parchment .text-teal-400 {
+  color: #065f46 !important;
+}
+
+html.theme-parchment .text-rose-300,
+html.theme-parchment .text-rose-200,
+html.theme-parchment .text-rose-400,
+html.theme-parchment .text-red-200,
+html.theme-parchment .text-red-300,
+html.theme-parchment .text-red-400 {
+  color: #9f1239 !important;
+}
+
+html.theme-parchment .text-purple-300,
+html.theme-parchment .text-purple-200,
+html.theme-parchment .text-purple-400,
+html.theme-parchment .text-violet-300,
+html.theme-parchment .text-violet-200,
+html.theme-parchment .text-violet-400,
+html.theme-parchment .text-indigo-300,
+html.theme-parchment .text-indigo-200,
+html.theme-parchment .text-indigo-400 {
+  color: #5b21b6 !important;
+}
+
+/* Keep solid call-to-action buttons & Leaflet popups readable */
+html.theme-parchment .bg-amber-500,
+html.theme-parchment .bg-amber-500 *,
+html.theme-parchment .bg-amber-400,
+html.theme-parchment .bg-amber-400 *,
+html.theme-parchment .bg-emerald-500,
+html.theme-parchment .bg-emerald-500 *,
+html.theme-parchment .bg-emerald-400,
+html.theme-parchment .bg-emerald-400 *,
+html.theme-parchment .bg-teal-400,
+html.theme-parchment .bg-teal-400 *,
+html.theme-parchment .bg-sky-400,
+html.theme-parchment .bg-sky-400 * {
+  color: #111827 !important;
+}
+
+html.theme-parchment .bg-rose-600,
+html.theme-parchment .bg-rose-600 *,
+html.theme-parchment .bg-red-600,
+html.theme-parchment .bg-red-600 *,
+html.theme-parchment .bg-sky-600,
+html.theme-parchment .bg-sky-600 *,
+html.theme-parchment .bg-amber-600,
+html.theme-parchment .bg-amber-600 *,
+html.theme-parchment .bg-emerald-600,
+html.theme-parchment .bg-emerald-600 *,
+html.theme-parchment .bg-indigo-600,
+html.theme-parchment .bg-indigo-600 *,
+html.theme-parchment .bg-purple-600,
+html.theme-parchment .bg-purple-600 * {
+  color: #ffffff !important;
+}
+
+html.theme-parchment .leaflet-popup-content-wrapper,
+html.theme-parchment .leaflet-popup-content-wrapper * {
+  background-color: #181715 !important;
+  color: #f8fafc !important;
+}
+
+/* ==========================================================================
+   CLEAN A4 PDF / PRINT EXPORT RULES
+   ========================================================================== */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .no-print,
+  header,
+  footer,
+  nav,
+  .leaflet-control-container {
+    display: none !important;
+  }
+
+  /* When a dossier modal is open, hide main background content and expand the modal cleanly across printed pages */
+  body:has([role="dialog"]) main {
+    display: none !important;
+  }
+
+  [role="dialog"] {
+    position: static !important;
+    inset: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  [role="dialog"] > div {
+    max-width: 100% !important;
+    max-height: none !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  [role="dialog"] * {
+    color: #111827 !important;
+    background-image: none !important;
+  }
+}

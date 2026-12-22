@@ -1,0 +1,1605 @@
+export interface FlagItem {
+  code: string;
+  countryName: string;
+  name: string;
+  url: string;
+}
+
+export const FLAG_REGISTRY: Record<string, FlagItem> = {
+  // Ancient & Pre-Modern Standards (SVG)
+  'prehistoric-nile': {
+    code: 'prehistoric-nile',
+    countryName: 'Thị tộc Tiền sử Thung lũng Sông Nile',
+    name: 'Biểu trưng Thị tộc Săn bắt Sông Nile (Thời Đồ Đá)',
+    url: '/images/flags/prehistoric-nile.svg',
+  },
+  'ancient-egypt': {
+    code: 'ancient-egypt',
+    countryName: 'Tân Vương quốc Ai Cập Cổ đại',
+    name: 'Hoàng kỳ Đĩa Mặt Trời Có Cánh – Tân Vương quốc Ai Cập',
+    url: '/images/flags/ancient-egypt.svg',
+  },
+  canaan: {
+    code: 'canaan',
+    countryName: 'Liên minh Thành bang Canaan',
+    name: 'Kỳ hiệu Liên minh Vương hầu Thành bang Canaan',
+    url: '/images/flags/canaan.svg',
+  },
+  hittite: {
+    code: 'hittite',
+    countryName: 'Đế quốc Hittite',
+    name: 'Hoàng kỳ Đĩa Mặt Trời – Đế quốc Hittite',
+    url: '/images/flags/hittite.svg',
+  },
+  mycenae: {
+    code: 'mycenae',
+    countryName: 'Liên minh Hy Lạp Mycenae',
+    name: 'Kỳ hiệu Liên minh Vương quốc Hy Lạp Mycenae',
+    url: '/images/flags/mycenae.svg',
+  },
+  troy: {
+    code: 'troy',
+    countryName: 'Thành bang Troy (Wilusa)',
+    name: 'Kỳ hiệu Thành bang Wilusa / Troia (Troy)',
+    url: '/images/flags/troy.svg',
+  },
+  sparta: {
+    code: 'sparta',
+    countryName: 'Thành bang Sparta (Hy Lạp)',
+    name: 'Khiên kỳ Chữ Lambda (Λ) – Thành bang Sparta',
+    url: '/images/flags/sparta.svg',
+  },
+  athens: {
+    code: 'athens',
+    countryName: 'Thành bang Athens (Hy Lạp)',
+    name: 'Kỳ hiệu Chim Cú Nữ thần Athena – Thành bang Athens',
+    url: '/images/flags/athens.svg',
+  },
+  achaemenid: {
+    code: 'achaemenid',
+    countryName: 'Đế quốc Ba Tư Achaemenid',
+    name: 'Hoàng kỳ Đại bàng Shahbaz – Đế quốc Ba Tư Achaemenid',
+    url: '/images/flags/achaemenid.svg',
+  },
+  macedon: {
+    code: 'macedon',
+    countryName: 'Vương quốc Macedonia',
+    name: 'Kỳ hiệu Mặt Trời Vergina 16 Tia – Vương quốc Macedonia',
+    url: '/images/flags/macedon.svg',
+  },
+  'qin-dynasty': {
+    code: 'qin-dynasty',
+    countryName: 'Nước Tần / Đế quốc Nhà Tần',
+    name: 'Huyền Kỳ (Cờ Đen chữ Tần) – Nước Tần / Nhà Tần',
+    url: '/images/flags/qin-dynasty.svg',
+  },
+  'warring-states': {
+    code: 'warring-states',
+    countryName: 'Lục Quốc Sơn Đông (Triệu – Sở – Ngụy – Hàn – Yên – Tề)',
+    name: 'Quân kỳ Lục Quốc Sơn Đông (Triệu – Sở – Ngụy – Hàn – Yên – Tề)',
+    url: '/images/flags/warring-states.svg',
+  },
+  'rome-spqr': {
+    code: 'rome-spqr',
+    countryName: 'Cộng hòa & Đế quốc La Mã (SPQR)',
+    name: 'Quân kỳ Vexillum Đỏ SPQR – Cộng hòa & Đế quốc La Mã',
+    url: '/images/flags/rome-spqr.svg',
+  },
+  carthage: {
+    code: 'carthage',
+    countryName: 'Đế quốc Carthage',
+    name: 'Kỳ hiệu Nữ thần Tanit – Đế quốc Carthage',
+    url: '/images/flags/carthage.svg',
+  },
+  germanic: {
+    code: 'germanic',
+    countryName: 'Liên minh Bộ tộc Germania (Đức cổ đại)',
+    name: 'Kỳ hiệu Liên minh Các Bộ tộc Germania (Cherusci)',
+    url: '/images/flags/germanic.svg',
+  },
+  'tang-dynasty': {
+    code: 'tang-dynasty',
+    countryName: 'Nhà Đường (Đại Đường)',
+    name: 'Quân kỳ Đại Đường (Nhà Đường)',
+    url: '/images/flags/tang-dynasty.svg',
+  },
+  'mongol-empire': {
+    code: 'mongol-empire',
+    countryName: 'Đế quốc Mông Cổ / Nhà Nguyên',
+    name: 'Kỳ hiệu Nhật Nguyệt Tengri – Đế quốc Mông Cổ / Đại Nguyên',
+    url: '/images/flags/mongol-empire.svg',
+  },
+  'dai-viet-tran': {
+    code: 'dai-viet-tran',
+    countryName: 'Đại Việt (Vương triều Nhà Trần)',
+    name: 'Quân kỳ Đại Việt – Vương triều Nhà Trần',
+    url: '/images/flags/dai-viet-tran.svg',
+  },
+  'tay-son': {
+    code: 'tay-son',
+    countryName: 'Đại Việt (Vương triều Tây Sơn)',
+    name: 'Hoàng kỳ Cờ Đỏ – Đại Việt Triều Tây Sơn (Quang Trung)',
+    url: '/images/flags/tay-son.svg',
+  },
+  taiping: {
+    code: 'taiping',
+    countryName: 'Thái Bình Thiên Quốc',
+    name: 'Hoàng kỳ Thái Bình Thiên Quốc',
+    url: '/images/flags/taiping.svg',
+  },
+  aztec: {
+    code: 'aztec',
+    countryName: 'Đế chế Aztec (Tenochtitlan)',
+    name: 'Kỳ hiệu Đại bàng Mexica – Đế chế Aztec (Tenochtitlan)',
+    url: '/images/flags/aztec.svg',
+  },
+  zulu: {
+    code: 'zulu',
+    countryName: 'Vương quốc Zulu',
+    name: 'Biểu trưng Khiên Nguni & Giáo Iklwa – Vương quốc Zulu',
+    url: '/images/flags/zulu.svg',
+  },
+  'rsf-sudan': {
+    code: 'rsf-sudan',
+    countryName: 'Lực lượng Hỗ trợ Nhanh (RSF – Sudan)',
+    name: 'Cờ Lực lượng Hỗ trợ Nhanh Bán quân sự (RSF)',
+    url: '/images/flags/rsf-sudan.svg',
+  },
+  'wu-kingdom': {
+    code: 'wu-kingdom',
+    countryName: 'Vương quốc Ngô (Thời Xuân Thu)',
+    name: 'Quân kỳ Vương quốc Ngô (Cô Tô)',
+    url: '/images/flags/wu-kingdom.svg',
+  },
+  'yue-kingdom': {
+    code: 'yue-kingdom',
+    countryName: 'Vương quốc Việt (Việt Vương Câu Tiễn)',
+    name: 'Quân kỳ Vương quốc Việt (Cối Kê)',
+    url: '/images/flags/yue-kingdom.svg',
+  },
+  'xiongnu-empire': {
+    code: 'xiongnu-empire',
+    countryName: 'Đế chế Hung Nô (Mạc Bắc)',
+    name: 'Kỳ hiệu Nhật Nguyệt – Đế chế Du mục Hung Nô',
+    url: '/images/flags/xiongnu-empire.svg',
+  },
+  'eastern-jin': {
+    code: 'eastern-jin',
+    countryName: 'Nhà Đông Tấn (Kiến Khang)',
+    name: 'Hoàng kỳ Nhà Đông Tấn & Bắc Phủ Quân',
+    url: '/images/flags/eastern-jin.svg',
+  },
+  'former-qin': {
+    code: 'former-qin',
+    countryName: 'Đế chế Tiền Tần (Ngũ Hồ Thập Lục Quốc)',
+    name: 'Hoàng kỳ Đế chế Tiền Tần (Phù Kiên)',
+    url: '/images/flags/former-qin.svg',
+  },
+  'yan-an-lushan': {
+    code: 'yan-an-lushan',
+    countryName: 'Chính quyền Đại Yên (An Lộc Sơn – Sử Tư Minh)',
+    name: 'Quân kỳ Đại Yên (Loạn An Sử)',
+    url: '/images/flags/yan-an-lushan.svg',
+  },
+  'ngo-dynasty-viet': {
+    code: 'ngo-dynasty-viet',
+    countryName: 'Tĩnh Hải Quân / Tiền Ngô Vương (Ngô Quyền)',
+    name: 'Quân kỳ Tiền Ngô Vương Ngô Quyền (Bạch Đằng 938)',
+    url: '/images/flags/ngo-dynasty-viet.svg',
+  },
+  'southern-han': {
+    code: 'southern-han',
+    countryName: 'Đế chế Nam Hán (Thập Quốc)',
+    name: 'Hoàng kỳ Nước Nam Hán (Quảng Châu)',
+    url: '/images/flags/southern-han.svg',
+  },
+  'ten-kingdoms': {
+    code: 'ten-kingdoms',
+    countryName: 'Nam Đường & Các Nước Thập Quốc',
+    name: 'Hoàng kỳ Nam Đường & Liên minh Thập Quốc',
+    url: '/images/flags/ten-kingdoms.svg',
+  },
+  'yan-prince-zhudi': {
+    code: 'yan-prince-zhudi',
+    countryName: 'Quân Yên Vương Tĩnh Nan (Bắc Bình Chu Đệ)',
+    name: 'Quân kỳ Yên Vương Tĩnh Nan (Minh Thành Tổ Chu Đệ)',
+    url: '/images/flags/yan-prince-zhudi.svg',
+  },
+
+  // Historical & Modern Official Flags
+  uk: {
+    code: 'uk',
+    countryName: 'Vương quốc Liên hiệp Anh / Đế quốc Anh',
+    name: 'Quốc kỳ Vương quốc Liên hiệp Anh / Đế quốc Anh',
+    url: '/images/flags/uk.svg',
+  },
+  'royal-navy': {
+    code: 'royal-navy',
+    countryName: 'Hải quân Hoàng gia Anh',
+    name: 'Hải quân kỳ Hoàng gia Anh (White Ensign)',
+    url: '/images/flags/royal-navy.png',
+  },
+  france: {
+    code: 'france',
+    countryName: 'Pháp (Đế chế Pháp / Cộng hòa Pháp)',
+    name: 'Quốc kỳ Tam Sắc Pháp',
+    url: '/images/flags/france.svg',
+  },
+  'kingdom-france': {
+    code: 'kingdom-france',
+    countryName: 'Vương quốc Pháp',
+    name: 'Hoàng kỳ Hoa Bách Hợp – Vương quốc Pháp',
+    url: '/images/flags/kingdom-france.png',
+  },
+  usa: {
+    code: 'usa',
+    countryName: 'Hợp chúng quốc Hoa Kỳ (Mỹ)',
+    name: 'Quốc kỳ Hợp chúng quốc Hoa Kỳ',
+    url: '/images/flags/usa.png',
+  },
+  ussr: {
+    code: 'ussr',
+    countryName: 'Liên bang Xô viết (Liên Xô)',
+    name: 'Quốc kỳ Liên bang Xô viết (Liên Xô)',
+    url: '/images/flags/ussr.png',
+  },
+  russia: {
+    code: 'russia',
+    countryName: 'Nga (Đế quốc Nga / Liên bang Nga)',
+    name: 'Quốc kỳ Nga (Đế quốc Nga / Liên bang Nga)',
+    url: '/images/flags/russia.svg',
+  },
+  ukraine: {
+    code: 'ukraine',
+    countryName: 'Ukraine',
+    name: 'Quốc kỳ Ukraine',
+    url: '/images/flags/ukraine.svg',
+  },
+  'german-empire': {
+    code: 'german-empire',
+    countryName: 'Đế quốc Đức (1871–1918)',
+    name: 'Quốc kỳ Đế quốc Đức (1871 – 1918)',
+    url: '/images/flags/german-empire.svg',
+  },
+  'wehrmacht-germany': {
+    code: 'wehrmacht-germany',
+    countryName: 'Đức Quốc xã (1939–1945)',
+    name: 'Quân kỳ Chiến tranh Đức Quốc xã (1939 – 1945)',
+    url: '/images/flags/wehrmacht-germany.png',
+  },
+  prussia: {
+    code: 'prussia',
+    countryName: 'Vương quốc Phổ',
+    name: 'Quốc kỳ Đại bàng Đen – Vương quốc Phổ',
+    url: '/images/flags/prussia.png',
+  },
+  'holy-roman-empire': {
+    code: 'holy-roman-empire',
+    countryName: 'Đế quốc La Mã Thần thánh',
+    name: 'Hoàng kỳ Đại bàng Hai Đầu – Đế quốc La Mã Thần thánh',
+    url: '/images/flags/holy-roman-empire.png',
+  },
+  'habsburg-austria': {
+    code: 'habsburg-austria',
+    countryName: 'Đế quốc Áo Habsburg',
+    name: 'Hoàng kỳ Đen – Vàng Đế quốc Áo Habsburg',
+    url: '/images/flags/habsburg-austria.svg',
+  },
+  'austria-hungary': {
+    code: 'austria-hungary',
+    countryName: 'Đế quốc Áo – Hung',
+    name: 'Quốc kỳ Đế quốc Áo – Hung (1869 – 1918)',
+    url: '/images/flags/austria-hungary.png',
+  },
+  'kingdom-italy': {
+    code: 'kingdom-italy',
+    countryName: 'Vương quốc Ý (1861–1946)',
+    name: 'Quốc kỳ Vương quốc Ý (1861 – 1946)',
+    url: '/images/flags/kingdom-italy.png',
+  },
+  'empire-japan': {
+    code: 'empire-japan',
+    countryName: 'Đế quốc Nhật Bản',
+    name: 'Quân kỳ Mặt Trời Mọc – Đế quốc Nhật Bản',
+    url: '/images/flags/empire-japan.png',
+  },
+  'republic-china': {
+    code: 'republic-china',
+    countryName: 'Trung Hoa Dân Quốc',
+    name: 'Quốc kỳ Trung Hoa Dân Quốc',
+    url: '/images/flags/republic-china.png',
+  },
+  'qing-dynasty': {
+    code: 'qing-dynasty',
+    countryName: 'Nhà Thanh (Đại Thanh Đế Quốc)',
+    name: 'Hoàng Long Kỳ – Đại Thanh Đế Quốc',
+    url: '/images/flags/qing-dynasty.png',
+  },
+  vietnam: {
+    code: 'vietnam',
+    countryName: 'Việt Nam (VNDCCH / CHXHCN Việt Nam)',
+    name: 'Quốc kỳ Việt Nam (Cờ Đỏ Sao Vàng)',
+    url: '/images/flags/vietnam.svg',
+  },
+  mtdtgp: {
+    code: 'mtdtgp',
+    countryName: 'MTDTGP Miền Nam Việt Nam',
+    name: 'Kỳ hiệu Mặt trận Dân tộc Giải phóng Miền Nam Việt Nam',
+    url: '/images/flags/mtdtgp.svg',
+  },
+  'south-vietnam': {
+    code: 'south-vietnam',
+    countryName: 'Việt Nam Cộng hòa (1955–1975)',
+    name: 'Cờ Việt Nam Cộng hòa (1955 – 1975)',
+    url: '/images/flags/south-vietnam.svg',
+  },
+  'south-korea': {
+    code: 'south-korea',
+    countryName: 'Hàn Quốc (Đại Hàn Dân Quốc)',
+    name: 'Quốc kỳ Hàn Quốc',
+    url: '/images/flags/south-korea.png',
+  },
+  'spanish-empire': {
+    code: 'spanish-empire',
+    countryName: 'Đế quốc Tây Ban Nha',
+    name: 'Quân kỳ Thập tự Burgundy – Đế quốc Tây Ban Nha',
+    url: '/images/flags/spanish-empire.png',
+  },
+  sweden: {
+    code: 'sweden',
+    countryName: 'Vương quốc Thụy Điển',
+    name: 'Quốc kỳ Vương quốc Thụy Điển',
+    url: '/images/flags/sweden.svg',
+  },
+  'dutch-republic': {
+    code: 'dutch-republic',
+    countryName: 'Cộng hòa Hà Lan',
+    name: 'Quốc kỳ Cộng hòa Hà Lan',
+    url: '/images/flags/dutch-republic.svg',
+  },
+  normandy: {
+    code: 'normandy',
+    countryName: 'Công quốc Normandy',
+    name: 'Kỳ hiệu Song Báo Vàng – Công quốc Normandy',
+    url: '/images/flags/normandy.png',
+  },
+  'england-st-george': {
+    code: 'england-st-george',
+    countryName: 'Vương quốc Anh (England)',
+    name: 'Quốc kỳ Vương quốc Anh (Thập tự Thánh George)',
+    url: '/images/flags/england-st-george.svg',
+  },
+  'jerusalem-crusader': {
+    code: 'jerusalem-crusader',
+    countryName: 'Vương quốc Jerusalem (Thập tự quân)',
+    name: 'Kỳ hiệu Thập tự Vàng – Vương quốc Thập tự quân Jerusalem',
+    url: '/images/flags/jerusalem-crusader.svg',
+  },
+  ottoman: {
+    code: 'ottoman',
+    countryName: 'Đế quốc Ottoman',
+    name: 'Quốc kỳ Trăng Lưỡi Liềm – Đế quốc Ottoman',
+    url: '/images/flags/ottoman.svg',
+  },
+  byzantine: {
+    code: 'byzantine',
+    countryName: 'Đế quốc Đông La Mã (Byzantine)',
+    name: 'Hoàng kỳ Vương triều Palaiologos – Đế quốc Đông La Mã (Byzantine)',
+    url: '/images/flags/byzantine.svg',
+  },
+  genoa: {
+    code: 'genoa',
+    countryName: 'Cộng hòa Genoa (Ý)',
+    name: 'Kỳ hiệu Cộng hòa Hàng hải Genoa',
+    url: '/images/flags/genoa.svg',
+  },
+  sasanian: {
+    code: 'sasanian',
+    countryName: 'Đế quốc Ba Tư Sasanian',
+    name: 'Hoàng kỳ Derafsh Kaviani – Đế quốc Ba Tư Sasanian',
+    url: '/images/flags/sasanian.svg',
+  },
+  abbasid: {
+    code: 'abbasid',
+    countryName: 'Đế quốc Khalip Abbasid',
+    name: 'Hắc Kỳ (Al-Raya) – Vương triều Khalip Abbasid',
+    url: '/images/flags/abbasid.svg',
+  },
+  umayyad: {
+    code: 'umayyad',
+    countryName: 'Đế quốc Khalip Rashidun & Umayyad',
+    name: 'Bạch Kỳ – Đế quốc Khalip Rashidun & Umayyad',
+    url: '/images/flags/umayyad.svg',
+  },
+  ayyubid: {
+    code: 'ayyubid',
+    countryName: 'Vương triều Ayyubid (Ai Cập – Syria)',
+    name: 'Hoàng kỳ Vàng – Vương triều Hồi giáo Ayyubid (Saladin)',
+    url: '/images/flags/ayyubid.svg',
+  },
+  mamluk: {
+    code: 'mamluk',
+    countryName: 'Hồi quốc Mamluk (Ai Cập – Levant)',
+    name: 'Kỳ hiệu Hồi quốc Mamluk (Ai Cập – Levant)',
+    url: '/images/flags/mamluk.svg',
+  },
+  'zanzibar-sultanate': {
+    code: 'zanzibar-sultanate',
+    countryName: 'Hồi quốc Zanzibar',
+    name: 'Quốc kỳ Đỏ Hồi quốc Zanzibar (1896)',
+    url: '/images/flags/zanzibar-sultanate.svg',
+  },
+  israel: {
+    code: 'israel',
+    countryName: 'Nhà nước Israel',
+    name: 'Quốc kỳ Nhà nước Israel',
+    url: '/images/flags/israel.svg',
+  },
+  'egypt-uar': {
+    code: 'egypt-uar',
+    countryName: 'Ai Cập (Cộng hòa Ả Rập Thống nhất)',
+    name: 'Quốc kỳ Ai Cập (Cộng hòa Ả Rập Thống nhất 1958–1971)',
+    url: '/images/flags/egypt-uar.svg',
+  },
+  'syria-baath': {
+    code: 'syria-baath',
+    countryName: 'Cộng hòa Ả Rập Syria (Chế độ Ba\'ath)',
+    name: 'Quốc kỳ Cộng hòa Ả Rập Syria (Chế độ Ba\'ath 1980–2024)',
+    url: '/images/flags/syria-baath.svg',
+  },
+  'syria-opposition': {
+    code: 'syria-opposition',
+    countryName: 'Syria (Liên minh Đối lập / Chuyển tiếp)',
+    name: 'Quốc kỳ Độc lập / Liên minh Đối lập & Chuyển tiếp Syria (3 sao đỏ)',
+    url: '/images/flags/syria-opposition.svg',
+  },
+  jordan: {
+    code: 'jordan',
+    countryName: 'Vương quốc Jordan',
+    name: 'Quốc kỳ Vương quốc Jordan',
+    url: '/images/flags/jordan.png',
+  },
+  'el-salvador': {
+    code: 'el-salvador',
+    countryName: 'Cộng hòa El Salvador',
+    name: 'Quốc kỳ Cộng hòa El Salvador',
+    url: '/images/flags/el-salvador.png',
+  },
+  honduras: {
+    code: 'honduras',
+    countryName: 'Cộng hòa Honduras',
+    name: 'Quốc kỳ Cộng hòa Honduras',
+    url: '/images/flags/honduras.png',
+  },
+  argentina: {
+    code: 'argentina',
+    countryName: 'Cộng hòa Argentina',
+    name: 'Quốc kỳ Cộng hòa Argentina',
+    url: '/images/flags/argentina.png',
+  },
+  'saudi-arabia': {
+    code: 'saudi-arabia',
+    countryName: 'Vương quốc Ả Rập Xê Út',
+    name: 'Quốc kỳ Vương quốc Ả Rập Xê Út',
+    url: '/images/flags/saudi-arabia.png',
+  },
+  kuwait: {
+    code: 'kuwait',
+    countryName: 'Nhà nước Kuwait',
+    name: 'Quốc kỳ Nhà nước Kuwait',
+    url: '/images/flags/kuwait.png',
+  },
+  'iraq-1991': {
+    code: 'iraq-1991',
+    countryName: 'Cộng hòa Iraq (Thời Đảng Ba\'ath)',
+    name: 'Quốc kỳ Cộng hòa Iraq (Thời Đảng Ba\'ath 1963–2003)',
+    url: '/images/flags/iraq-1991.png',
+  },
+  'dr-congo': {
+    code: 'dr-congo',
+    countryName: 'Cộng hòa Dân chủ Congo',
+    name: 'Quốc kỳ Cộng hòa Dân chủ Congo',
+    url: '/images/flags/dr-congo.png',
+  },
+  angola: {
+    code: 'angola',
+    countryName: 'Cộng hòa Angola',
+    name: 'Quốc kỳ Cộng hòa Angola',
+    url: '/images/flags/angola.png',
+  },
+  zimbabwe: {
+    code: 'zimbabwe',
+    countryName: 'Cộng hòa Zimbabwe',
+    name: 'Quốc kỳ Cộng hòa Zimbabwe',
+    url: '/images/flags/zimbabwe.png',
+  },
+  rwanda: {
+    code: 'rwanda',
+    countryName: 'Cộng hòa Rwanda',
+    name: 'Quốc kỳ Cộng hòa Rwanda',
+    url: '/images/flags/rwanda.png',
+  },
+  uganda: {
+    code: 'uganda',
+    countryName: 'Cộng hòa Uganda',
+    name: 'Quốc kỳ Cộng hòa Uganda',
+    url: '/images/flags/uganda.png',
+  },
+  nato: {
+    code: 'nato',
+    countryName: 'Khối Liên minh NATO',
+    name: 'Kỳ hiệu Khối Hiệp ước Bắc Đại Tây Dương (NATO)',
+    url: '/images/flags/nato.png',
+  },
+  'afghanistan-republic': {
+    code: 'afghanistan-republic',
+    countryName: 'Cộng hòa Hồi giáo Afghanistan (2004–2021)',
+    name: 'Quốc kỳ Cộng hòa Hồi giáo Afghanistan (2004 – 2021)',
+    url: '/images/flags/afghanistan-republic.png',
+  },
+  taliban: {
+    code: 'taliban',
+    countryName: 'Tiểu vương quốc Hồi giáo Afghanistan (Taliban)',
+    name: 'Kỳ hiệu Shahada Trắng – Phong trào Taliban',
+    url: '/images/flags/taliban.png',
+  },
+  azerbaijan: {
+    code: 'azerbaijan',
+    countryName: 'Cộng hòa Azerbaijan',
+    name: 'Quốc kỳ Cộng hòa Azerbaijan',
+    url: '/images/flags/azerbaijan.png',
+  },
+  armenia: {
+    code: 'armenia',
+    countryName: 'Cộng hòa Armenia',
+    name: 'Quốc kỳ Cộng hòa Armenia',
+    url: '/images/flags/armenia.svg',
+  },
+  artsakh: {
+    code: 'artsakh',
+    countryName: 'Artsakh / Nagorno-Karabakh',
+    name: 'Cờ Artsakh / Nagorno-Karabakh (1992 – 2023)',
+    url: '/images/flags/artsakh.svg',
+  },
+  sudan: {
+    code: 'sudan',
+    countryName: 'Cộng hòa Sudan',
+    name: 'Quốc kỳ Cộng hòa Sudan',
+    url: '/images/flags/sudan.svg',
+  },
+  palestine: {
+    code: 'palestine',
+    countryName: 'Palestine (Dải Gaza)',
+    name: 'Quốc kỳ Palestine / Lực lượng tại Dải Gaza',
+    url: '/images/flags/palestine.svg',
+  },
+  lebanon: {
+    code: 'lebanon',
+    countryName: 'Lebanon (Lực lượng Hezbollah)',
+    name: 'Quốc kỳ Cộng hòa Lebanon',
+    url: '/images/flags/lebanon.png',
+  },
+  india: {
+    code: 'india',
+    countryName: 'Cộng hòa Ấn Độ',
+    name: 'Quốc kỳ Cộng hòa Ấn Độ',
+    url: '/images/flags/india.png',
+  },
+  pakistan: {
+    code: 'pakistan',
+    countryName: 'Cộng hòa Hồi giáo Pakistan',
+    name: 'Quốc kỳ Cộng hòa Hồi giáo Pakistan',
+    url: '/images/flags/pakistan.png',
+  },
+  iran: {
+    code: 'iran',
+    countryName: 'Cộng hòa Hồi giáo Iran',
+    name: 'Quốc kỳ Cộng hòa Hồi giáo Iran',
+    url: '/images/flags/iran.png',
+  },
+  // Expanded World Campaigns Historical & National Flags
+  'cao-wei': {
+    code: 'cao-wei',
+    countryName: 'Tào Ngụy (Tam Quốc)',
+    name: 'Quân kỳ Tào Ngụy (Nhà Ngụy – Thời Tam Quốc)',
+    url: '/images/flags/cao-wei.svg',
+  },
+  'shu-han': {
+    code: 'shu-han',
+    countryName: 'Thục Hán (Tam Quốc)',
+    name: 'Quân kỳ Quý Hán – Thục Hán (Lưu Bị – Gia Cát Lượng)',
+    url: '/images/flags/shu-han.svg',
+  },
+  'eastern-wu': {
+    code: 'eastern-wu',
+    countryName: 'Đông Ngô (Tam Quốc)',
+    name: 'Quân kỳ Đông Ngô (Họ Tôn – Giang Đông)',
+    url: '/images/flags/eastern-wu.svg',
+  },
+  'western-han': {
+    code: 'western-han',
+    countryName: 'Nhà Tây Hán (Lưu Bang)',
+    name: 'Quân kỳ Hán Vương / Vương triều Tây Hán',
+    url: '/images/flags/western-han.svg',
+  },
+  'western-chu': {
+    code: 'western-chu',
+    countryName: 'Tây Sở (Hạng Vũ)',
+    name: 'Quân kỳ Tây Sở Bá Vương Hạng Vũ',
+    url: '/images/flags/western-chu.svg',
+  },
+  'dai-viet-ly': {
+    code: 'dai-viet-ly',
+    countryName: 'Đại Việt (Vương triều Nhà Lý)',
+    name: 'Quân kỳ Đại Việt – Vương triều Nhà Lý',
+    url: '/images/flags/dai-viet-ly.svg',
+  },
+  'dai-viet-le': {
+    code: 'dai-viet-le',
+    countryName: 'Đại Việt (Nghĩa quân Lam Sơn / Nhà Hậu Lê)',
+    name: 'Hoàng kỳ Đại Việt – Nghĩa quân Lam Sơn & Vương triều Hậu Lê',
+    url: '/images/flags/dai-viet-le.svg',
+  },
+  'song-dynasty': {
+    code: 'song-dynasty',
+    countryName: 'Đế quốc Đại Tống (Bắc Tống & Nam Tống)',
+    name: 'Quân kỳ Vương triều Đại Tống (Bắc Tống – Nam Tống)',
+    url: '/images/flags/song-dynasty.svg',
+  },
+  'ming-dynasty': {
+    code: 'ming-dynasty',
+    countryName: 'Đế quốc Đại Minh (Nhà Minh)',
+    name: 'Quân kỳ Vương triều Đại Minh',
+    url: '/images/flags/ming-dynasty.svg',
+  },
+  'tokugawa-shogunate': {
+    code: 'tokugawa-shogunate',
+    countryName: 'Đông Quân Tokugawa / Mạc phủ Edo',
+    name: 'Gia huy Ba Lá Quỳ (Mitsuba Aoi) – Đông Quân & Mạc phủ Tokugawa',
+    url: '/images/flags/tokugawa-shogunate.svg',
+  },
+  'oda-toyotomi': {
+    code: 'oda-toyotomi',
+    countryName: 'Chính quyền Oda – Toyotomi (Nhật Bản)',
+    name: 'Kỳ hiệu Gia tộc Oda Nobunaga & Chính quyền Toyotomi Hideyoshi',
+    url: '/images/flags/oda-toyotomi.svg',
+  },
+  'takeda-ishida-west': {
+    code: 'takeda-ishida-west',
+    countryName: 'Chư hầu Chiến Quốc & Liên minh Tây Quân',
+    name: 'Kỳ hiệu Takeda菱 (Bốn Hình Thoi) & Liên minh Tây Quân Sengoku',
+    url: '/images/flags/takeda-ishida-west.svg',
+  },
+  'joseon-korea': {
+    code: 'joseon-korea',
+    countryName: 'Vương quốc Triều Tiên (Nhà Joseon)',
+    name: 'Hoàng kỳ Thái Cực – Vương triều Triều Tiên Joseon',
+    url: '/images/flags/joseon-korea.svg',
+  },
+  'inca-empire': {
+    code: 'inca-empire',
+    countryName: 'Đế chế Inca (Tawantinsuyu)',
+    name: 'Kỳ hiệu Mặt Trời Inti & Tawantinsuyu – Đế chế Inca',
+    url: '/images/flags/inca-empire.svg',
+  },
+  'gran-colombia': {
+    code: 'gran-colombia',
+    countryName: 'Cộng hòa Đại Colombia (Simón Bolívar)',
+    name: 'Quốc kỳ Cộng hòa Đại Colombia (Venezuela – Colombia – Ecuador)',
+    url: '/images/flags/gran-colombia.svg',
+  },
+  'confederate-csa': {
+    code: 'confederate-csa',
+    countryName: 'Liên minh Miền Nam Hoa Kỳ (CSA 1861–1865)',
+    name: 'Quốc kỳ Stars and Bars – Liên minh Các Tiểu bang Miền Nam (CSA)',
+    url: '/images/flags/confederate-csa.svg',
+  },
+  'usa-13-colonies': {
+    code: 'usa-13-colonies',
+    countryName: 'Hoa Kỳ (13 Thuộc địa Độc lập 1776)',
+    name: 'Quốc kỳ 13 Ngôi Sao Vòng Tròn (Betsy Ross) – Cách mạng Hoa Kỳ',
+    url: '/images/flags/usa-13-colonies.svg',
+  },
+  'ethiopia-empire': {
+    code: 'ethiopia-empire',
+    countryName: 'Đế quốc Ethiopia (Abyssinia)',
+    name: 'Hoàng kỳ Tam Sắc Đế quốc Ethiopia (Thời Hoàng đế Menelik II)',
+    url: '/images/flags/ethiopia-empire.svg',
+  },
+  'gallic-tribes': {
+    code: 'gallic-tribes',
+    countryName: 'Liên minh Các Bộ tộc Xứ Gaul',
+    name: 'Kỳ hiệu Liên minh Bộ tộc Celt Xứ Gaul (Vercingetorix)',
+    url: '/images/flags/gallic-tribes.svg',
+  },
+  'china-prc': {
+    code: 'china-prc',
+    countryName: 'Cộng hòa Nhân dân Trung Hoa',
+    name: 'Quốc kỳ Cộng hòa Nhân dân Trung Hoa',
+    url: '/images/country-flags/chn.svg',
+  },
+  'north-korea': {
+    code: 'north-korea',
+    countryName: 'CHDCND Triều Tiên',
+    name: 'Quốc kỳ Cộng hòa Dân chủ Nhân dân Triều Tiên',
+    url: '/images/country-flags/prk.svg',
+  },
+  portugal: {
+    code: 'portugal',
+    countryName: 'Bồ Đào Nha',
+    name: 'Quốc kỳ Bồ Đào Nha',
+    url: '/images/country-flags/prt.svg',
+  },
+  denmark: {
+    code: 'denmark',
+    countryName: 'Vương quốc Đan Mạch – Na Uy',
+    name: 'Quốc kỳ Dannebrog – Vương quốc Đan Mạch',
+    url: '/images/country-flags/dnk.svg',
+  },
+  'poland-lithuania': {
+    code: 'poland-lithuania',
+    countryName: 'Thịnh vượng chung Ba Lan – Litva',
+    name: 'Kỳ hiệu Hoàng gia Thịnh vượng chung Ba Lan – Litva (1569–1795)',
+    url: '/images/flags/poland-lithuania.svg',
+  },
+  chile: {
+    code: 'chile',
+    countryName: 'Cộng hòa Chile',
+    name: 'Quốc kỳ Cộng hòa Chile',
+    url: '/images/country-flags/chl.svg',
+  },
+  peru: {
+    code: 'peru',
+    countryName: 'Cộng hòa Peru',
+    name: 'Quốc kỳ Cộng hòa Peru',
+    url: '/images/country-flags/per.svg',
+  },
+  // Historically Verified Dynastic, Imperial & Faction Standards (SVG)
+  'jurchen-jin': {
+    code: 'jurchen-jin',
+    countryName: 'Đế quốc Đại Kim (Tộc Nữ Chân)',
+    name: 'Hoàng kỳ Nhật Nguyệt chữ Kim (金) – Đế quốc Đại Kim Nữ Chân (1115–1234)',
+    url: '/images/flags/jurchen-jin.svg',
+  },
+  'eastern-han': {
+    code: 'eastern-han',
+    countryName: 'Đế quốc Đông Hán (Hậu Hán)',
+    name: 'Xích kỳ Hỏa đức – Vương triều Đông Hán (25–220)',
+    url: '/images/flags/eastern-han.svg',
+  },
+  'trung-sisters-melinh': {
+    code: 'trung-sisters-melinh',
+    countryName: 'Lĩnh Nam – Trưng Nữ Vương (Kinh đô Mê Linh)',
+    name: 'Tinh kỳ Trống đồng Đông Sơn – Vương triều Trưng Nữ Vương (40–43)',
+    url: '/images/flags/trung-sisters-melinh.svg',
+  },
+  goguryeo: {
+    code: 'goguryeo',
+    countryName: 'Vương quốc Cao Câu Ly (Goguryeo)',
+    name: 'Kỳ hiệu Tam Túc Ô (Quạ Ba Chân Mặt Trời) – Vương quốc Cao Câu Ly',
+    url: '/images/flags/goguryeo.svg',
+  },
+  'sui-dynasty': {
+    code: 'sui-dynasty',
+    countryName: 'Đế quốc Nhà Tùy (Đại Tùy)',
+    name: 'Quân kỳ Vương triều Đại Tùy (581–618)',
+    url: '/images/flags/sui-dynasty.svg',
+  },
+  'silla-kingdom': {
+    code: 'silla-kingdom',
+    countryName: 'Vương quốc Tân La (Silla)',
+    name: 'Kỳ hiệu Vương quốc Tân La (Bán đảo Triều Tiên)',
+    url: '/images/flags/silla-kingdom.svg',
+  },
+  'later-zhou': {
+    code: 'later-zhou',
+    countryName: 'Triều Hậu Chu (Ngũ Đại)',
+    name: 'Quân kỳ Vương triều Hậu Chu (951–960)',
+    url: '/images/flags/later-zhou.svg',
+  },
+  'zheng-tungning': {
+    code: 'zheng-tungning',
+    countryName: 'Vương triều Đông Ninh – Minh Trịnh (Đài Loan)',
+    name: 'Quân kỳ chữ Trịnh (鄭) – Quốc Tính Gia Trịnh Thành Công',
+    url: '/images/flags/zheng-tungning.svg',
+  },
+  'le-trinh-dang-ngoai': {
+    code: 'le-trinh-dang-ngoai',
+    countryName: 'Đại Việt Đàng Ngoài (Vua Lê – Chúa Trịnh)',
+    name: 'Hoàng kỳ Lê Trung Hưng & Phủ Chúa Trịnh (Đàng Ngoài)',
+    url: '/images/flags/le-trinh-dang-ngoai.svg',
+  },
+  'nguyen-lords-dang-trong': {
+    code: 'nguyen-lords-dang-trong',
+    countryName: 'Đại Việt Đàng Trong (Các Chúa Nguyễn)',
+    name: 'Hoàng kỳ Các Chúa Nguyễn – Chính quyền Đàng Trong',
+    url: '/images/flags/nguyen-lords-dang-trong.svg',
+  },
+  'maurya-empire': {
+    code: 'maurya-empire',
+    countryName: 'Đế chế Maurya (Ấn Độ Cổ đại)',
+    name: 'Kỳ hiệu Bánh xe Pháp luân Dharmachakra – Đế chế Maurya (Ashoka)',
+    url: '/images/flags/maurya-empire.svg',
+  },
+  'kalinga-ancient': {
+    code: 'kalinga-ancient',
+    countryName: 'Nhà nước Kalinga Cổ đại (Odisha)',
+    name: 'Kỳ hiệu Vương quốc – Cộng hòa Kalinga Cổ đại (261 TCN)',
+    url: '/images/flags/kalinga-ancient.svg',
+  },
+  'maratha-empire': {
+    code: 'maratha-empire',
+    countryName: 'Đế chế Maratha (Ấn Độ)',
+    name: 'Quốc kỳ Đuôi Én Nghệ Tây (Bhagwa Dhwaj) – Đế chế Maratha',
+    url: '/images/flags/maratha-empire.svg',
+  },
+  'mughal-empire': {
+    code: 'mughal-empire',
+    countryName: 'Đế chế Mughal (Ấn Độ)',
+    name: 'Hoàng kỳ Alam Mặt Trời & Sư Tử – Đế chế Mughal',
+    url: '/images/flags/mughal-empire.svg',
+  },
+  'burma-konbaung': {
+    code: 'burma-konbaung',
+    countryName: 'Đế chế Miến Điện (Toungoo – Konbaung)',
+    name: 'Hoàng kỳ Khổng Tước (Daung) – Đế chế Miến Điện Toungoo & Konbaung',
+    url: '/images/flags/burma-konbaung.svg',
+  },
+  'siam-ayutthaya': {
+    code: 'siam-ayutthaya',
+    countryName: 'Vương quốc Xiêm La (Ayutthaya – Thonburi – Chakri)',
+    name: 'Hoàng kỳ Bánh xe Chakra Trắng trên nền Đỏ – Vương quốc Xiêm La',
+    url: '/images/flags/siam-ayutthaya.svg',
+  },
+  scotland: {
+    code: 'scotland',
+    countryName: 'Vương quốc Scotland',
+    name: 'Quốc kỳ Chữ thập Chéo Thánh Andrew (Saltire) – Vương quốc Scotland',
+    url: '/images/flags/scotland-saltire.svg',
+  },
+  venice: {
+    code: 'venice',
+    countryName: 'Cộng hòa Hàng hải Venice',
+    name: 'Kỳ hiệu Sư tử Có cánh Thánh Mark – Cộng hòa Hàng hải Venice',
+    url: '/images/flags/venice-republic.svg',
+  },
+  'house-lancaster': {
+    code: 'house-lancaster',
+    countryName: 'Nhà Lancaster (Phái Hoa Hồng Đỏ)',
+    name: 'Huy kỳ Hoa Hồng Đỏ – Vương tộc Lancaster & Tudor',
+    url: '/images/flags/house-lancaster.svg',
+  },
+  'house-york': {
+    code: 'house-york',
+    countryName: 'Nhà York (Phái Hoa Hồng Trắng)',
+    name: 'Huy kỳ Hoa Hồng Trắng & Hào quang Mặt trời – Vương tộc York',
+    url: '/images/flags/house-york.svg',
+  },
+  'stuart-royalist': {
+    code: 'stuart-royalist',
+    countryName: 'Quân Bảo hoàng Nhà Stuart (Vua Charles I & II)',
+    name: 'Hoàng kỳ Tứ phân Vương triều Stuart – Phái Bảo hoàng Cavaliers',
+    url: '/images/flags/stuart-royalist.svg',
+  },
+  'rome-senate-optimates': {
+    code: 'rome-senate-optimates',
+    countryName: 'Viện Nguyên Lão La Mã (Phe Optimates – Pompey)',
+    name: 'Quân kỳ Vexillum Viện Nguyên Lão La Mã (SENATVS • SPQR)',
+    url: '/images/flags/rome-senate-optimates.svg',
+  },
+  'castile-aragon': {
+    code: 'castile-aragon',
+    countryName: 'Vương miện Castilla – León & Aragón',
+    name: 'Kỳ hiệu Vương miện Castilla – León & Sọc Senyera Aragón (Reconquista)',
+    url: '/images/flags/castile-aragon.svg',
+  },
+  'kingdom-portugal': {
+    code: 'kingdom-portugal',
+    countryName: 'Vương quốc Bồ Đào Nha',
+    name: 'Quốc kỳ Hoàng gia Quinas Trắng – Vương quốc Bồ Đào Nha',
+    url: '/images/flags/kingdom-portugal.svg',
+  },
+  'nasrid-granada': {
+    code: 'nasrid-granada',
+    countryName: 'Tiểu vương quốc Granada (Al-Andalus)',
+    name: 'Hồng kỳ Vương triều Nasrid – Tiểu vương quốc Hồi giáo Granada',
+    url: '/images/flags/nasrid-granada.svg',
+  },
+  'transvaal-boer': {
+    code: 'transvaal-boer',
+    countryName: 'Cộng hòa Nam Phi Transvaal (Boer)',
+    name: 'Quốc kỳ Vierkleur – Cộng hòa Nam Phi Transvaal (1852–1902)',
+    url: '/images/flags/transvaal-boer.svg',
+  },
+  'orange-free-state': {
+    code: 'orange-free-state',
+    countryName: 'Bang Tự do Orange (Boer)',
+    name: 'Quốc kỳ Bang Tự do Orange – Oranje Vrijstaat (1854–1902)',
+    url: '/images/flags/orange-free-state.svg',
+  },
+  'spain-second-republic': {
+    code: 'spain-second-republic',
+    countryName: 'Đệ nhị Cộng hòa Tây Ban Nha (1931–1939)',
+    name: 'Quốc kỳ Tam sắc Đỏ – Vàng – Tím Đệ nhị Cộng hòa Tây Ban Nha',
+    url: '/images/flags/spain-second-republic.svg',
+  },
+  'spain-nationalist': {
+    code: 'spain-nationalist',
+    countryName: 'Tây Ban Nha Phe Quốc gia (Franco 1936–1939)',
+    name: 'Quốc kỳ Phe Quốc gia Tây Ban Nha (Tướng Francisco Franco)',
+    url: '/images/flags/spain-nationalist.svg',
+  },
+  'egypt-khedivate': {
+    code: 'egypt-khedivate',
+    countryName: 'Xứ Ai Cập Thời Muhammad Ali (Thế kỷ 19)',
+    name: 'Quân kỳ Trăng lưỡi liềm Đỏ – Ai Cập Thời Muhammad Ali & Ibrahim Pasha',
+    url: '/images/flags/egypt-khedivate.svg',
+  },
+  'empire-brazil': {
+    code: 'empire-brazil',
+    countryName: 'Đế quốc Brazil (1822–1889)',
+    name: 'Hoàng kỳ Đế quốc Brazil (Thời Hoàng đế Pedro II)',
+    url: '/images/flags/empire-brazil.svg',
+  },
+  'kampuchia-funsk': {
+    code: 'kampuchia-funsk',
+    countryName: 'Mặt trận ĐKDT Cứu nước / CHND Campuchia (1979)',
+    name: 'Kỳ hiệu 5 Ngọn tháp Vàng – Mặt trận Đoàn kết Dân tộc Cứu nước Campuchia',
+    url: '/images/flags/kampuchia-funsk.svg',
+  },
+  'khmer-rouge-dk': {
+    code: 'khmer-rouge-dk',
+    countryName: '"Campuchia Dân chủ" (Chế độ Khmer Đỏ 1975–1979)',
+    name: 'Kỳ hiệu 3 Ngọn tháp Vàng – Chế độ Khmer Đỏ (1975–1979)',
+    url: '/images/flags/khmer-rouge-dk.svg',
+  },
+  'yugoslavia-fr': {
+    code: 'yugoslavia-fr',
+    countryName: 'Cộng hòa Liên bang Nam Tư (1992–2003)',
+    name: 'Quốc kỳ Tam sắc Lam – Trắng – Đỏ Cộng hòa Liên bang Nam Tư',
+    url: '/images/flags/yugoslavia-fr.svg',
+  },
+  manchukuo: {
+    code: 'manchukuo',
+    countryName: 'Mãn Châu Quốc (1932–1945)',
+    name: 'Kỳ hiệu Ngũ Tộc Hiệp Hòa – Chính quyền Mãn Châu Quốc (1932–1945)',
+    url: '/images/flags/manchukuo.svg',
+  },
+  'khwarazm-empire': {
+    code: 'khwarazm-empire',
+    countryName: 'Đế quốc Khwarazm (Trung Á – Ba Tư)',
+    name: 'Hắc kỳ Hoàng gia Đế quốc Khwarazmshah (1077–1231)',
+    url: '/images/flags/khwarazm-empire.svg',
+  },
+  'duchy-burgundy': {
+    code: 'duchy-burgundy',
+    countryName: 'Công quốc Burgundy',
+    name: 'Quân kỳ Chữ thập Chéo Nhánh Cây – Công quốc Burgundy',
+    url: '/images/flags/duchy-burgundy.svg',
+  },
+  'norway-viking': {
+    code: 'norway-viking',
+    countryName: 'Vương quốc Na Uy (Thời Viking 1066)',
+    name: 'Chiến kỳ Quạ Đen Landøyðan – Vua Na Uy Harald Hardrada (1066)',
+    url: '/images/flags/norway-viking.svg',
+  },
+  'visigoth-kingdom': {
+    code: 'visigoth-kingdom',
+    countryName: 'Vương quốc Visigoth (Tây Ban Nha Cổ)',
+    name: 'Kỳ hiệu Thập tự Vàng – Vương quốc Visigoth (418–718)',
+    url: '/images/flags/visigoth-kingdom.svg',
+  },
+  'tlaxcala-alliance': {
+    code: 'tlaxcala-alliance',
+    countryName: 'Liên minh Thành bang Bản địa Tlaxcala – Texcoco',
+    name: 'Kỳ hiệu Liên minh Thành bang Tlaxcala (Mexico thế kỷ 16)',
+    url: '/images/flags/tlaxcala-alliance.svg',
+  },
+  'papal-states': {
+    code: 'papal-states',
+    countryName: 'Lãnh địa Giáo hoàng (Tòa Thánh)',
+    name: 'Kỳ hiệu Chìa khóa Thánh Phêrô – Lãnh địa Giáo hoàng',
+    url: '/images/flags/papal-states.svg',
+  },
+  thailand: {
+    code: 'thailand',
+    countryName: 'Vương quốc Thái Lan',
+    name: 'Quốc kỳ Vương quốc Thái Lan',
+    url: '/images/country-flags/tha.svg',
+  },
+  myanmar: {
+    code: 'myanmar',
+    countryName: 'Cộng hòa Liên bang Myanmar',
+    name: 'Quốc kỳ Myanmar hiện hành',
+    url: '/images/country-flags/mmr.svg',
+  },
+  haiti: {
+    code: 'haiti',
+    countryName: 'Cộng hòa Haiti',
+    name: 'Quốc kỳ Cách mạng Độc lập Haiti (1804)',
+    url: '/images/country-flags/hti.svg',
+  },
+  mexico: {
+    code: 'mexico',
+    countryName: 'Cộng hòa Liên bang Mexico',
+    name: 'Quốc kỳ Cộng hòa Liên bang Mexico',
+    url: '/images/country-flags/mex.svg',
+  },
+  brazil: {
+    code: 'brazil',
+    countryName: 'Cộng hòa Liên bang Brazil',
+    name: 'Quốc kỳ Cộng hòa Liên bang Brazil',
+    url: '/images/country-flags/bra.svg',
+  },
+  paraguay: {
+    code: 'paraguay',
+    countryName: 'Cộng hòa Paraguay',
+    name: 'Quốc kỳ Cộng hòa Paraguay',
+    url: '/images/country-flags/pry.svg',
+  },
+  uruguay: {
+    code: 'uruguay',
+    countryName: 'Cộng hòa Đông Uruguay',
+    name: 'Quốc kỳ Cộng hòa Uruguay',
+    url: '/images/country-flags/ury.svg',
+  },
+  spain: {
+    code: 'spain',
+    countryName: 'Vương quốc Tây Ban Nha',
+    name: 'Quốc kỳ Vương quốc Tây Ban Nha',
+    url: '/images/country-flags/esp.svg',
+  },
+  finland: {
+    code: 'finland',
+    countryName: 'Cộng hòa Phần Lan',
+    name: 'Quốc kỳ Chữ thập Xanh – Cộng hòa Phần Lan',
+    url: '/images/country-flags/fin.svg',
+  },
+  algeria: {
+    code: 'algeria',
+    countryName: 'Algeria (Mặt trận Giải phóng Dân tộc FLN)',
+    name: 'Quốc kỳ Mặt trận Giải phóng Dân tộc Algeria (FLN)',
+    url: '/images/country-flags/dza.svg',
+  },
+  cambodia: {
+    code: 'cambodia',
+    countryName: 'Vương quốc Campuchia',
+    name: 'Quốc kỳ Vương quốc Campuchia',
+    url: '/images/country-flags/khm.svg',
+  },
+  greece: {
+    code: 'greece',
+    countryName: 'Cộng hòa / Vương quốc Hy Lạp',
+    name: 'Quốc kỳ Cách mạng & Độc lập Hy Lạp ("Tự do hay là Chết")',
+    url: '/images/country-flags/grc.svg',
+  },
+  mongolia: {
+    code: 'mongolia',
+    countryName: 'Cộng hòa Nhân dân Mông Cổ / Mông Cổ',
+    name: 'Quốc kỳ Biểu tượng Soyombo – Mông Cổ',
+    url: '/images/country-flags/mng.svg',
+  },
+  croatia: {
+    code: 'croatia',
+    countryName: 'Cộng hòa Croatia',
+    name: 'Quốc kỳ Cộng hòa Croatia',
+    url: '/images/country-flags/hrv.svg',
+  },
+  bosnia: {
+    code: 'bosnia',
+    countryName: 'Bosnia và Herzegovina',
+    name: 'Quốc kỳ Bosnia và Herzegovina',
+    url: '/images/country-flags/bih.svg',
+  },
+  serbia: {
+    code: 'serbia',
+    countryName: 'Cộng hòa Serbia',
+    name: 'Quốc kỳ Cộng hòa Serbia',
+    url: '/images/country-flags/srb.svg',
+  },
+  // Country Historical Cross-Reference Aliases (ensures 242/242 country historicalFlagCodes resolve cleanly)
+  'afghanistan-mujahideen': {
+    code: 'afghanistan-mujahideen',
+    countryName: 'Nhà nước Hồi giáo Afghanistan',
+    name: 'Quốc kỳ Afghanistan',
+    url: '/images/flags/afghanistan-republic.png',
+  },
+  egypt: {
+    code: 'egypt',
+    countryName: 'Cộng hòa Ả Rập Ai Cập',
+    name: 'Quốc kỳ Ai Cập',
+    url: '/images/country-flags/egy.svg',
+  },
+  'austria-habsburg': {
+    code: 'austria-habsburg',
+    countryName: 'Đế quốc Áo Habsburg',
+    name: 'Hoàng kỳ Đế quốc Áo Habsburg',
+    url: '/images/flags/habsburg-austria.svg',
+  },
+  poland: {
+    code: 'poland',
+    countryName: 'Cộng hòa Ba Lan',
+    name: 'Quốc kỳ Ba Lan',
+    url: '/images/country-flags/pol.svg',
+  },
+  belgium: {
+    code: 'belgium',
+    countryName: 'Vương quốc Bỉ',
+    name: 'Quốc kỳ Vương quốc Bỉ',
+    url: '/images/country-flags/bel.svg',
+  },
+  cuba: {
+    code: 'cuba',
+    countryName: 'Cộng hòa Cuba',
+    name: 'Quốc kỳ Cộng hòa Cuba',
+    url: '/images/country-flags/cub.svg',
+  },
+  germany: {
+    code: 'germany',
+    countryName: 'Cộng hòa Liên bang Đức',
+    name: 'Quốc kỳ CHLB Đức',
+    url: '/images/country-flags/deu.svg',
+  },
+  ethiopia: {
+    code: 'ethiopia',
+    countryName: 'Đế quốc / Liên bang Ethiopia',
+    name: 'Quốc kỳ Ethiopia',
+    url: '/images/flags/ethiopia-empire.svg',
+  },
+  netherlands: {
+    code: 'netherlands',
+    countryName: 'Vương quốc Hà Lan',
+    name: 'Quốc kỳ Hà Lan',
+    url: '/images/flags/dutch-republic.svg',
+  },
+  'greece-ancient': {
+    code: 'greece-ancient',
+    countryName: 'Hy Lạp Cổ đại (Athens – Sparta)',
+    name: 'Kỳ hiệu Liên minh Thành bang Hy Lạp Cổ đại',
+    url: '/images/flags/athens.svg',
+  },
+  iraq: {
+    code: 'iraq',
+    countryName: 'Cộng hòa Iraq',
+    name: 'Quốc kỳ Cộng hòa Iraq',
+    url: '/images/country-flags/irq.svg',
+  },
+  'japan-modern': {
+    code: 'japan-modern',
+    countryName: 'Nhật Bản',
+    name: 'Quốc kỳ Nhật Bản (Hinomaru)',
+    url: '/images/country-flags/jpn.svg',
+  },
+  zanzibar: {
+    code: 'zanzibar',
+    countryName: 'Hồi quốc Zanzibar',
+    name: 'Quốc kỳ Đỏ Hồi quốc Zanzibar',
+    url: '/images/flags/zanzibar-sultanate.svg',
+  },
+  'siam-chakri': {
+    code: 'siam-chakri',
+    countryName: 'Vương quốc Xiêm La (Triều Chakri)',
+    name: 'Hoàng kỳ Vương quốc Xiêm La',
+    url: '/images/flags/siam-ayutthaya.svg',
+  },
+  turkey: {
+    code: 'turkey',
+    countryName: 'Cộng hòa Thổ Nhĩ Kỳ',
+    name: 'Quốc kỳ Cộng hòa Thổ Nhĩ Kỳ',
+    url: '/images/country-flags/tur.svg',
+  },
+  australia: {
+    code: 'australia',
+    countryName: 'Thịnh vượng chung Úc',
+    name: 'Quốc kỳ Úc',
+    url: '/images/country-flags/aus.svg',
+  },
+  italy: {
+    code: 'italy',
+    countryName: 'Cộng hòa Ý',
+    name: 'Quốc kỳ Cộng hòa Ý',
+    url: '/images/country-flags/ita.svg',
+  },
+  yemen: {
+    code: 'yemen',
+    countryName: 'Cộng hòa Yemen',
+    name: 'Quốc kỳ Cộng hòa Yemen',
+    url: '/images/country-flags/ yem.svg'.replace(' ', ''),
+  },
+  'roc-nationalist': {
+    code: 'roc-nationalist',
+    countryName: 'Trung Hoa Dân Quốc',
+    name: 'Quốc kỳ Trung Hoa Dân Quốc',
+    url: '/images/flags/republic-china.png',
+  },
+  'papal-crusader': {
+    code: 'papal-crusader',
+    countryName: 'Tòa Thánh Vatican / Lãnh địa Giáo hoàng',
+    name: 'Kỳ hiệu Tòa Thánh & Lãnh địa Giáo hoàng',
+    url: '/images/flags/papal-states.svg',
+  },
+};
+
+export const WAR_BELLIGERENT_FLAGS: Record<
+  string,
+  { sideA: string[]; sideB: string[] }
+> = {
+  'jebel-sahaba': { sideA: ['prehistoric-nile'], sideB: ['prehistoric-nile'] },
+  'battle-of-megiddo': { sideA: ['ancient-egypt'], sideB: ['canaan'] },
+  'egyptian-hittite-kadesh': { sideA: ['ancient-egypt'], sideB: ['hittite'] },
+  'trojan-war': { sideA: ['mycenae'], sideB: ['troy'] },
+  'greco-persian-wars': { sideA: ['athens', 'sparta'], sideB: ['achaemenid'] },
+  'alexander-conquests': { sideA: ['macedon'], sideB: ['achaemenid'] },
+  'qin-unification-wars': { sideA: ['qin-dynasty'], sideB: ['warring-states'] },
+  'second-punic-war': { sideA: ['rome-spqr'], sideB: ['carthage'] },
+  'teutoburg-forest': { sideA: ['germanic'], sideB: ['rome-spqr'] },
+  'early-muslim-conquests': {
+    sideA: ['umayyad'],
+    sideB: ['byzantine', 'sasanian'],
+  },
+  'battle-of-talas': { sideA: ['abbasid'], sideB: ['tang-dynasty'] },
+  'norman-conquest': { sideA: ['normandy'], sideB: ['england-st-george'] },
+  'the-crusades': {
+    sideA: ['jerusalem-crusader', 'england-st-george', 'kingdom-france', 'holy-roman-empire'],
+    sideB: ['ayyubid', 'mamluk'],
+  },
+  'mongol-conquests': {
+    sideA: ['mongol-empire'],
+    sideB: ['jurchen-jin', 'song-dynasty', 'khwarazm-empire', 'abbasid', 'dai-viet-tran'],
+  },
+  'dai-viet-mongol-wars': {
+    sideA: ['dai-viet-tran'],
+    sideB: ['mongol-empire'],
+  },
+  'fall-of-constantinople': {
+    sideA: ['ottoman'],
+    sideB: ['byzantine', 'genoa'],
+  },
+  'spanish-conquest-aztec': {
+    sideA: ['spanish-empire', 'tlaxcala-alliance'],
+    sideB: ['aztec'],
+  },
+  'thirty-years-war': {
+    sideA: ['sweden', 'kingdom-france', 'dutch-republic'],
+    sideB: ['holy-roman-empire', 'spanish-empire', 'habsburg-austria'],
+  },
+  'tay-son-qing-war': {
+    sideA: ['tay-son'],
+    sideB: ['qing-dynasty'],
+  },
+  'napoleonic-wars': {
+    sideA: ['france'],
+    sideB: ['uk', 'russia', 'prussia', 'habsburg-austria'],
+  },
+  'first-opium-war': {
+    sideA: ['uk'],
+    sideB: ['qing-dynasty'],
+  },
+  'taiping-rebellion': {
+    sideA: ['qing-dynasty'],
+    sideB: ['taiping'],
+  },
+  'anglo-zulu-war': {
+    sideA: ['uk'],
+    sideB: ['zulu'],
+  },
+  'anglo-zanzibar-war': {
+    sideA: ['royal-navy', 'uk'],
+    sideB: ['zanzibar-sultanate'],
+  },
+  'world-war-i': {
+    sideA: ['france', 'uk', 'russia', 'kingdom-italy', 'usa'],
+    sideB: ['german-empire', 'austria-hungary', 'ottoman'],
+  },
+  'world-war-ii': {
+    sideA: ['ussr', 'usa', 'uk', 'republic-china', 'france'],
+    sideB: ['wehrmacht-germany', 'empire-japan', 'kingdom-italy'],
+  },
+  'first-indochina-dien-bien-phu': {
+    sideA: ['vietnam'],
+    sideB: ['france'],
+  },
+  'six-day-war': {
+    sideA: ['israel'],
+    sideB: ['egypt-uar', 'syria-baath', 'jordan'],
+  },
+  'football-war-1969': {
+    sideA: ['el-salvador'],
+    sideB: ['honduras'],
+  },
+  'vietnam-war': {
+    sideA: ['vietnam', 'mtdtgp'],
+    sideB: ['usa', 'south-vietnam', 'south-korea'],
+  },
+  'falklands-war': {
+    sideA: ['uk', 'royal-navy'],
+    sideB: ['argentina'],
+  },
+  'gulf-war-1991': {
+    sideA: ['usa', 'uk', 'france', 'saudi-arabia', 'kuwait'],
+    sideB: ['iraq-1991'],
+  },
+  'second-congo-war': {
+    sideA: ['dr-congo', 'angola', 'zimbabwe'],
+    sideB: ['rwanda', 'uganda'],
+  },
+  'afghanistan-war-2001': {
+    sideA: ['usa', 'nato', 'afghanistan-republic'],
+    sideB: ['taliban'],
+  },
+  'syrian-civil-war': {
+    sideA: ['syria-opposition'],
+    sideB: ['syria-baath', 'russia', 'iran'],
+  },
+  'nagorno-karabakh-2020': {
+    sideA: ['azerbaijan'],
+    sideB: ['armenia', 'artsakh'],
+  },
+  'russia-ukraine-war': {
+    sideA: ['ukraine'],
+    sideB: ['russia'],
+  },
+  'sudan-civil-war-2023': {
+    sideA: ['sudan'],
+    sideB: ['rsf-sudan'],
+  },
+  'gaza-middle-east-war': {
+    sideA: ['israel'],
+    sideB: ['palestine', 'lebanon'],
+  },
+  'operation-sindoor-2025': {
+    sideA: ['india'],
+    sideB: ['pakistan'],
+  },
+  'iran-israel-us-wars-2025-2026': {
+    sideA: ['usa', 'israel'],
+    sideB: ['iran'],
+  },
+  // 18 Expanded Global Military Campaigns
+  'peloponnesian-war': {
+    sideA: ['athens'],
+    sideB: ['sparta', 'achaemenid'],
+  },
+  'chu-han-contention': {
+    sideA: ['western-han'],
+    sideB: ['western-chu'],
+  },
+  'gallic-wars': {
+    sideA: ['rome-spqr'],
+    sideB: ['gallic-tribes'],
+  },
+  'three-kingdoms-war': {
+    sideA: ['cao-wei'],
+    sideB: ['shu-han', 'eastern-wu'],
+  },
+  'song-dai-viet-war-1075': {
+    sideA: ['dai-viet-ly'],
+    sideB: ['song-dynasty'],
+  },
+  'hundred-years-war': {
+    sideA: ['kingdom-france', 'scotland'],
+    sideB: ['england-st-george', 'duchy-burgundy'],
+  },
+  'lam-son-uprising': {
+    sideA: ['dai-viet-le'],
+    sideB: ['ming-dynasty'],
+  },
+  'sengoku-jidai-sekigahara': {
+    sideA: ['tokugawa-shogunate', 'oda-toyotomi'],
+    sideB: ['takeda-ishida-west'],
+  },
+  'spanish-conquest-inca': {
+    sideA: ['spanish-empire'],
+    sideB: ['inca-empire'],
+  },
+  'imjin-war': {
+    sideA: ['joseon-korea', 'ming-dynasty'],
+    sideB: ['oda-toyotomi'],
+  },
+  'great-northern-war': {
+    sideA: ['russia', 'denmark', 'poland-lithuania'],
+    sideB: ['sweden'],
+  },
+  'seven-years-war': {
+    sideA: ['uk', 'prussia', 'kingdom-portugal'],
+    sideB: ['kingdom-france', 'habsburg-austria', 'russia', 'spanish-empire'],
+  },
+  'american-revolutionary-war': {
+    sideA: ['usa-13-colonies', 'kingdom-france', 'spanish-empire', 'dutch-republic'],
+    sideB: ['uk'],
+  },
+  'south-american-independence-wars': {
+    sideA: ['gran-colombia', 'argentina', 'chile', 'peru'],
+    sideB: ['spanish-empire'],
+  },
+  'american-civil-war': {
+    sideA: ['usa'],
+    sideB: ['confederate-csa'],
+  },
+  'first-italo-ethiopian-adwa': {
+    sideA: ['ethiopia-empire'],
+    sideB: ['kingdom-italy'],
+  },
+  'russo-japanese-war': {
+    sideA: ['empire-japan'],
+    sideB: ['russia'],
+  },
+  'korean-war': {
+    sideA: ['south-korea', 'usa', 'uk'],
+    sideB: ['north-korea', 'china-prc', 'ussr'],
+  },
+  // 8 Extra Historical Campaigns (Spring-Autumn, Han-Xiongnu, Fei River, An Lushan, Bach Dang 938, Five Dynasties, Jingnan, Pearl Harbor)
+  'wu-yue-spring-autumn': {
+    sideA: ['wu-kingdom'],
+    sideB: ['yue-kingdom', 'warring-states'],
+  },
+  'han-xiongnu-war': {
+    sideA: ['western-han', 'eastern-han'],
+    sideB: ['xiongnu-empire'],
+  },
+  'battle-of-fei-river-383': {
+    sideA: ['eastern-jin'],
+    sideB: ['former-qin'],
+  },
+  'an-lushan-rebellion': {
+    sideA: ['tang-dynasty'],
+    sideB: ['yan-an-lushan'],
+  },
+  'bach-dang-938': {
+    sideA: ['ngo-dynasty-viet'],
+    sideB: ['southern-han'],
+  },
+  'five-dynasties-ten-kingdoms-wars': {
+    sideA: ['later-zhou', 'song-dynasty'],
+    sideB: ['ten-kingdoms', 'southern-han'],
+  },
+  'jingnan-campaign': {
+    sideA: ['yan-prince-zhudi'],
+    sideB: ['ming-dynasty'],
+  },
+  'pearl-harbor-pacific-opening': {
+    sideA: ['usa', 'uk'],
+    sideB: ['empire-japan'],
+  },
+  // Wave 2 Major World Wars (100% Historically Accurate Dynasty / Polity Flags)
+  'kalinga-war-ashoka': {
+    sideA: ['maurya-empire'],
+    sideB: ['kalinga-ancient'],
+  },
+  'caesar-civil-war': {
+    sideA: ['rome-spqr'],
+    sideB: ['rome-senate-optimates'],
+  },
+  'hai-ba-trung-uprising-40': {
+    sideA: ['trung-sisters-melinh'],
+    sideB: ['eastern-han'],
+  },
+  'goguryeo-sui-tang-wars': {
+    sideA: ['goguryeo'],
+    sideB: ['sui-dynasty', 'tang-dynasty', 'silla-kingdom'],
+  },
+  'byzantine-sasanian-war-602': {
+    sideA: ['byzantine'],
+    sideB: ['sasanian'],
+  },
+  'reconquista-iberian-wars': {
+    sideA: ['castile-aragon', 'kingdom-portugal'],
+    sideB: ['umayyad', 'nasrid-granada'],
+  },
+  'jin-song-wars-jingkang': {
+    sideA: ['jurchen-jin'],
+    sideB: ['song-dynasty'],
+  },
+  'wars-of-scottish-independence': {
+    sideA: ['scotland'],
+    sideB: ['england-st-george'],
+  },
+  'wars-of-the-roses': {
+    sideA: ['house-lancaster'],
+    sideB: ['house-york'],
+  },
+  'dutch-eighty-years-war': {
+    sideA: ['dutch-republic'],
+    sideB: ['spanish-empire'],
+  },
+  'ottoman-habsburg-lepanto-vienna': {
+    sideA: ['habsburg-austria', 'poland-lithuania', 'spanish-empire', 'venice', 'papal-states'],
+    sideB: ['ottoman'],
+  },
+  'trinh-nguyen-war': {
+    sideA: ['le-trinh-dang-ngoai'],
+    sideB: ['nguyen-lords-dang-trong'],
+  },
+  'qing-ming-transition-war': {
+    sideA: ['qing-dynasty'],
+    sideB: ['ming-dynasty', 'zheng-tungning'],
+  },
+  'english-civil-war': {
+    sideA: ['england-st-george'],
+    sideB: ['stuart-royalist'],
+  },
+  'siamo-burmese-wars': {
+    sideA: ['burma-konbaung'],
+    sideB: ['siam-ayutthaya'],
+  },
+  'haitian-revolution': {
+    sideA: ['haiti'],
+    sideB: ['france', 'uk', 'spanish-empire'],
+  },
+  'mexican-american-war': {
+    sideA: ['usa'],
+    sideB: ['mexico'],
+  },
+  'crimean-war': {
+    sideA: ['uk', 'france', 'ottoman', 'kingdom-italy'],
+    sideB: ['russia'],
+  },
+  'paraguayan-triple-alliance-war': {
+    sideA: ['empire-brazil', 'argentina', 'uruguay'],
+    sideB: ['paraguay'],
+  },
+  'franco-prussian-war': {
+    sideA: ['prussia', 'german-empire'],
+    sideB: ['france'],
+  },
+  'second-boer-war': {
+    sideA: ['uk'],
+    sideB: ['transvaal-boer', 'orange-free-state'],
+  },
+  'spanish-civil-war': {
+    sideA: ['spain-nationalist', 'wehrmacht-germany', 'kingdom-italy'],
+    sideB: ['spain-second-republic', 'ussr'],
+  },
+  'winter-war-finland-1939': {
+    sideA: ['finland'],
+    sideB: ['ussr'],
+  },
+  'algerian-war-independence': {
+    sideA: ['algeria'],
+    sideB: ['france'],
+  },
+  'yom-kippur-war-1973': {
+    sideA: ['egypt-uar', 'syria-baath'],
+    sideB: ['israel'],
+  },
+  'southwest-border-khmer-rouge-1979': {
+    sideA: ['vietnam', 'kampuchia-funsk'],
+    sideB: ['khmer-rouge-dk'],
+  },
+  'northern-border-defense-war-1979': {
+    sideA: ['vietnam'],
+    sideB: ['china-prc'],
+  },
+  'iran-iraq-war-1980': {
+    sideA: ['iraq-1991'],
+    sideB: ['iran'],
+  },
+  'mughal-maratha-wars': {
+    sideA: ['maratha-empire'],
+    sideB: ['mughal-empire'],
+  },
+  'greek-war-independence-1821': {
+    sideA: ['greece', 'uk', 'france', 'russia'],
+    sideB: ['ottoman', 'egypt-khedivate'],
+  },
+  'soviet-japanese-manchuria-1945': {
+    sideA: ['ussr', 'mongolia'],
+    sideB: ['empire-japan', 'manchukuo'],
+  },
+  'yugoslav-wars-1991': {
+    sideA: ['croatia', 'bosnia', 'nato'],
+    sideB: ['yugoslavia-fr'],
+  },
+  'spanish-armada-1588': {
+    sideA: ['england-st-george', 'dutch-republic'],
+    sideB: ['spanish-empire'],
+  },
+};
+
+export function getFlagsForWarSide(
+  warId: string,
+  side: 'sideA' | 'sideB'
+): FlagItem[] {
+  const codes = WAR_BELLIGERENT_FLAGS[warId]?.[side] || [];
+  return codes.map((c) => FLAG_REGISTRY[c]).filter(Boolean);
+}

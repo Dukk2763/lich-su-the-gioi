@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 60">
+  <rect width="90" height="60" fill="#4c1d95"/>
+  <rect x="3.5" y="3.5" width="83" height="53" fill="none" stroke="#fbbf24" stroke-width="2.4"/>
+  <circle cx="45" cy="27" r="14" fill="none" stroke="#fde047" stroke-width="2.2" stroke-dasharray="4 2"/>
+  <text x="45" y="31" font-family="serif" font-size="12.5" font-weight="bold" fill="#fef08a" text-anchor="middle">SPQR</text>
+  <text x="45" y="49" font-family="serif" font-size="8.5" font-weight="bold" fill="#fde68a" text-anchor="middle">SENATVS</text>
+</svg>
