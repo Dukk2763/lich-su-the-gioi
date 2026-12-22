@@ -8,28 +8,45 @@ export interface BundledVietnameseBook {
   chapters: Record<string, { title: string; content: string }>;
 }
 
-const BUNDLED_BOOK_IDS = new Set([
-  'lieu-trai-chi-di',
-  'tay-du-ky',
-  'thuy-hu',
-  'hong-lau-mong',
-  'phong-than-dien-nghia',
-]);
-
 const bundledBookCache = new Map<string, BundledVietnameseBook | null>();
+let bundledManifestPromise: Promise<Record<string, { chapters: number }>> | null = null;
+
+function getBooksBaseUrl(): string {
+  const base =
+    (import.meta as unknown as { env?: { BASE_URL?: string } }).env
+      ?.BASE_URL || '/';
+  return `${base.endsWith('/') ? base : `${base}/`}books/`;
+}
+
+async function getBundledManifest(): Promise<Record<string, { chapters: number }>> {
+  if (!bundledManifestPromise) {
+    bundledManifestPromise = (async () => {
+      try {
+        const res = await fetch(`${getBooksBaseUrl()}manifest.json`);
+        const ct = res.headers.get('content-type') || '';
+        if (!res.ok || !ct.includes('application/json')) return {};
+        return (await res.json()) as Record<string, { chapters: number }>;
+      } catch {
+        return {};
+      }
+    })();
+  }
+  return bundledManifestPromise;
+}
 
 export async function loadBundledVietnameseBook(
   workId: string
 ): Promise<BundledVietnameseBook | null> {
-  if (!BUNDLED_BOOK_IDS.has(workId)) return null;
   if (bundledBookCache.has(workId)) {
     return bundledBookCache.get(workId) || null;
   }
+  const manifest = await getBundledManifest();
+  if (!manifest[workId]) {
+    bundledBookCache.set(workId, null);
+    return null;
+  }
   try {
-    const base =
-      (import.meta as unknown as { env?: { BASE_URL?: string } }).env
-        ?.BASE_URL || '/';
-    const url = `${base.endsWith('/') ? base : `${base}/`}books/${workId}.json`;
+    const url = `${getBooksBaseUrl()}${workId}.json`;
     const res = await fetch(url);
     const ct = res.headers.get('content-type') || '';
     if (!res.ok || !ct.includes('application/json')) {
