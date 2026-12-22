@@ -38,6 +38,10 @@ import {
   searchExternalLiteratureDirect,
 } from '../utils/clientLiteratureFetcher';
 import {
+  getCachedVietnameseTranslation,
+  translateChapterToVietnamese,
+} from '../utils/clientVietnameseTranslator';
+import {
   ArrowLeft,
   BookMarked,
   BookOpen,
@@ -49,6 +53,7 @@ import {
   ExternalLink,
   Globe,
   Headphones,
+  Languages,
   Layers,
   List,
   Loader2,
@@ -157,6 +162,20 @@ export const WorldLiteratureView: React.FC<WorldLiteratureViewProps> = ({
   const [inTextFilter, setInTextFilter] = useState('');
   const [showMobileToc, setShowMobileToc] = useState(false);
   const [hideReaderChrome, setHideReaderChrome] = useState(false);
+  const [preferVietnameseTranslation, setPreferVietnameseTranslation] = useState<boolean>(true);
+  const [translatedChapter, setTranslatedChapter] = useState<{
+    key: string;
+    title: string;
+    content: string;
+    provider: string;
+  } | null>(null);
+  const [translatingVi, setTranslatingVi] = useState<boolean>(false);
+  const [translateProgress, setTranslateProgress] = useState<{
+    done: number;
+    total: number;
+  } | null>(null);
+  const [translateError, setTranslateError] = useState<string | null>(null);
+  const [translateRetryToken, setTranslateRetryToken] = useState<number>(0);
 
   // Reader Typography & Paper Theme
   const [paperTheme, setPaperTheme] = useState<ReaderPaperTheme>('sepia');
@@ -370,18 +389,119 @@ export const WorldLiteratureView: React.FC<WorldLiteratureViewProps> = ({
     }, 80);
   }, [initialWorkId, initialChapterNo, fetchCatalogChapter]);
 
-  // Auto-start audiobook once chapter finishes loading when launched via "🎧 Nghe Đọc Truyện"
+  const chapterCacheKey = chapterData
+    ? `${chapterData.work_id}::ch-${chapterData.chapter_no}::${chapterData.language}`
+    : '';
+  const isForeignChapter = Boolean(
+    chapterData && chapterData.language && chapterData.language !== 'vi'
+  );
+  const activeTranslation =
+    isForeignChapter &&
+    preferVietnameseTranslation &&
+    translatedChapter?.key === chapterCacheKey
+      ? translatedChapter
+      : null;
+
+  // Automatically translate non-Vietnamese chapters (Chinese, English, French...) into Vietnamese
+  useEffect(() => {
+    if (
+      !readerOpen ||
+      !chapterData ||
+      !isForeignChapter ||
+      !preferVietnameseTranslation ||
+      readerSubMode !== 'fulltext'
+    ) {
+      setTranslatingVi(false);
+      setTranslateProgress(null);
+      return;
+    }
+
+    if (translatedChapter?.key === chapterCacheKey) {
+      setTranslatingVi(false);
+      return;
+    }
+
+    const cached = getCachedVietnameseTranslation(chapterCacheKey);
+    if (cached) {
+      setTranslatedChapter({
+        key: chapterCacheKey,
+        title: cached.title,
+        content: cached.content,
+        provider: cached.provider,
+      });
+      setTranslateError(null);
+      setTranslatingVi(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    setTranslatingVi(true);
+    setTranslateError(null);
+    setTranslateProgress({ done: 0, total: 1 });
+
+    translateChapterToVietnamese({
+      cacheKey: chapterCacheKey,
+      sourceLang: chapterData.language,
+      title: chapterData.chapter_title,
+      content: chapterData.content,
+      signal: controller.signal,
+      onProgress: (done, total) => {
+        if (!controller.signal.aborted) {
+          setTranslateProgress({ done, total });
+        }
+      },
+    })
+      .then((res) => {
+        if (controller.signal.aborted) return;
+        setTranslatedChapter({
+          key: chapterCacheKey,
+          title: res.title,
+          content: res.content,
+          provider: res.provider,
+        });
+        setTranslateError(null);
+      })
+      .catch((err) => {
+        if (controller.signal.aborted) return;
+        setTranslateError(
+          err instanceof Error
+            ? err.message
+            : 'Không thể dịch tự động chương này lúc này.'
+        );
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setTranslatingVi(false);
+        }
+      });
+
+    return () => {
+      controller.abort();
+    };
+  }, [
+    readerOpen,
+    chapterData,
+    chapterCacheKey,
+    isForeignChapter,
+    preferVietnameseTranslation,
+    readerSubMode,
+    translatedChapter?.key,
+    translateRetryToken,
+  ]);
+
+  // Auto-start audiobook once chapter finishes loading (and Vietnamese translation finishes if foreign)
   useEffect(() => {
     if (
       pendingAutoPlayOnLoad &&
       !loadingChapter &&
+      !translatingVi &&
       chapterData &&
       readerOpen
     ) {
       setPendingAutoPlayOnLoad(false);
       setAudioAutoStartSignal((s) => s + 1);
     }
-  }, [pendingAutoPlayOnLoad, loadingChapter, chapterData, readerOpen]);
+  }, [pendingAutoPlayOnLoad, loadingChapter, translatingVi, chapterData, readerOpen]);
 
   // Smoothly auto-scroll active narrated paragraph into center of reading view
   useEffect(() => {
@@ -512,7 +632,9 @@ export const WorldLiteratureView: React.FC<WorldLiteratureViewProps> = ({
   }, [tocList, tocSearch]);
 
   const renderedParagraphs = useMemo(() => {
-    const raw = chapterData?.content || '';
+    const raw = activeTranslation
+      ? activeTranslation.content
+      : chapterData?.content || '';
     if (!raw) return [];
     const blocks = raw
       .split(/\n{2,}/)
@@ -521,7 +643,7 @@ export const WorldLiteratureView: React.FC<WorldLiteratureViewProps> = ({
     const q = inTextFilter.trim().toLowerCase();
     if (!q) return blocks;
     return blocks.filter((b) => b.toLowerCase().includes(q));
-  }, [chapterData, inTextFilter]);
+  }, [activeTranslation, chapterData, inTextFilter]);
 
   const jumpToWorkCard = (w: LiteraryWorkRecord) => {
     if (viewTab === 'multi-source') setViewTab('catalog');
@@ -1541,30 +1663,57 @@ export const WorldLiteratureView: React.FC<WorldLiteratureViewProps> = ({
 
               {/* Typography, Theme & Audio Controls */}
               <div className="flex flex-wrap items-center gap-1.5">
-                {activeWork && activeWork.sourceConfig.lang !== 'vi' && (
+                {(isForeignChapter ||
+                  (activeWork && activeWork.sourceConfig.lang !== 'vi')) && (
                   <div className="inline-flex rounded-xl bg-slate-950 p-0.5 border border-slate-800 mr-1">
+                    {isForeignChapter && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setReaderSubMode('fulltext');
+                          setPreferVietnameseTranslation(true);
+                        }}
+                        className={`px-2 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer transition inline-flex items-center gap-1 whitespace-nowrap ${
+                          readerSubMode === 'fulltext' && preferVietnameseTranslation
+                            ? 'bg-emerald-500 text-slate-950'
+                            : 'text-emerald-300 hover:text-white'
+                        }`}
+                        title="Tự động dịch toàn văn sang Tiếng Việt để đọc & nghe giọng Việt"
+                      >
+                        <Languages className="w-3 h-3" />
+                        <span>Dịch Việt</span>
+                      </button>
+                    )}
                     <button
                       type="button"
-                      onClick={() => setReaderSubMode('fulltext')}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer transition ${
-                        readerSubMode === 'fulltext'
+                      onClick={() => {
+                        setReaderSubMode('fulltext');
+                        setPreferVietnameseTranslation(false);
+                      }}
+                      className={`px-2 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer transition whitespace-nowrap ${
+                        readerSubMode === 'fulltext' &&
+                        (!isForeignChapter || !preferVietnameseTranslation)
                           ? 'bg-amber-500 text-slate-950'
                           : 'text-slate-300 hover:text-white'
                       }`}
                     >
-                      Toàn văn ({tocList.length || '...'} chương)
+                      {isForeignChapter
+                        ? `Nguyên bản (${chapterData?.language.toUpperCase()})`
+                        : `Toàn văn (${tocList.length || '...'})`}
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => setReaderSubMode('vietnamese-guide')}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer transition ${
-                        readerSubMode === 'vietnamese-guide'
-                          ? 'bg-emerald-500 text-slate-950'
-                          : 'text-emerald-300 hover:text-white'
-                      }`}
-                    >
-                      Dẫn đọc Tiếng Việt
-                    </button>
+                    {activeWork && (
+                      <button
+                        type="button"
+                        onClick={() => setReaderSubMode('vietnamese-guide')}
+                        className={`px-2 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer transition whitespace-nowrap ${
+                          readerSubMode === 'vietnamese-guide'
+                            ? 'bg-sky-500 text-slate-950'
+                            : 'text-sky-300 hover:text-white'
+                        }`}
+                      >
+                        Dẫn đọc VN
+                      </button>
+                    )}
                   </div>
                 )}
 
@@ -1674,9 +1823,15 @@ export const WorldLiteratureView: React.FC<WorldLiteratureViewProps> = ({
                 }
                 chapterNo={activeChapterNo}
                 totalChapters={tocList.length}
-                chapterTitle={chapterData.chapter_title}
+                chapterTitle={
+                  activeTranslation
+                    ? activeTranslation.title
+                    : chapterData.chapter_title
+                }
                 language={
-                  readerSubMode === 'vietnamese-guide'
+                  readerSubMode === 'vietnamese-guide' ||
+                  activeTranslation ||
+                  (isForeignChapter && preferVietnameseTranslation)
                     ? 'vi'
                     : chapterData.language || 'vi'
                 }
@@ -1901,17 +2056,70 @@ export const WorldLiteratureView: React.FC<WorldLiteratureViewProps> = ({
                         </div>
                       </div>
 
+                      {/* Auto-Vietnamese Translation Status Banner for Foreign-Source Chapters */}
+                      {isForeignChapter && preferVietnameseTranslation && (
+                        <div className="rounded-2xl border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                          {translatingVi ? (
+                            <div className="flex items-center gap-2 font-bold">
+                              <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                              <span>
+                                Đang tự động dịch toàn văn từ{' '}
+                                {chapterData.language.toUpperCase()} sang Tiếng Việt
+                                {translateProgress && translateProgress.total > 1
+                                  ? ` (${translateProgress.done}/${translateProgress.total})`
+                                  : '...'}
+                              </span>
+                            </div>
+                          ) : activeTranslation ? (
+                            <div className="flex items-center gap-2 font-semibold">
+                              <Languages className="w-4 h-4 shrink-0" />
+                              <span>
+                                Bản dịch Tiếng Việt tự động ({activeTranslation.provider}) — Đã lưu bộ nhớ đệm, sẵn sàng đọc & nghe giọng Việt.
+                              </span>
+                            </div>
+                          ) : translateError ? (
+                            <div className="flex flex-wrap items-center justify-between gap-2 w-full">
+                              <span className="font-bold text-rose-500">
+                                Chưa dịch tự động được ({translateError}). Đang hiển thị nguyên bản.
+                              </span>
+                              <div className="flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => setTranslateRetryToken((t) => t + 1)}
+                                  className="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-[11px] cursor-pointer"
+                                >
+                                  Thử dịch lại
+                                </button>
+                                {activeWork && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setReaderSubMode('vietnamese-guide')}
+                                    className="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-[11px] cursor-pointer"
+                                  >
+                                    Đọc Dẫn đọc VN
+                                  </button>
+                                )}
+                              </div>
+                            </div>
+                          ) : null}
+                        </div>
+                      )}
+
                       {/* Chapter Heading */}
                       <header className="space-y-1.5 text-center py-2">
                         <div className="text-xs font-mono-num font-bold uppercase tracking-widest opacity-70">
-                          {chapterData.source_name}
+                          {activeTranslation
+                            ? `${chapterData.source_name} → Bản dịch Tiếng Việt`
+                            : chapterData.source_name}
                         </div>
                         <h3
                           className={`text-xl sm:text-3xl font-extrabold leading-snug ${
                             useSerifFont ? 'font-serif' : 'font-sans'
                           }`}
                         >
-                          {chapterData.chapter_title}
+                          {activeTranslation
+                            ? activeTranslation.title
+                            : chapterData.chapter_title}
                         </h3>
                       </header>
 

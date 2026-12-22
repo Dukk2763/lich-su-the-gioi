@@ -297,11 +297,11 @@ export const EXTRA_WORLD_LITERATURE: LiteraryWorkRecord[] = [
     genre: 'Tiểu thuyết Phiêu lưu – Lịch sử – Tâm lý',
     publishedPeriod: '1844 – 1846',
     yearNumeric: 1844,
-    chapterCountDisplay: 'Trọn bộ 117 Chương',
-    fullTextLanguageBadge: 'Dẫn đọc Tiếng Việt + Toàn văn 117 Chương (Project Gutenberg #1184)',
+    chapterCountDisplay: 'Trọn bộ 36 Chương Tiếng Việt (Tiền Căn Báo Hậu)',
+    fullTextLanguageBadge: 'Toàn văn Tiếng Việt (Wikisource — Bản dịch Gilbert Trần Chánh Chiếu 1907)',
     dataSources: [
+      'Wikisource Tiếng Việt (Tiền căn báo hậu — Gilbert Trần Chánh Chiếu dịch)',
       'Project Gutenberg (#1184)',
-      'Wikisource Pháp Văn',
       'Kho Biên Khảo Văn Học CHRONOS',
     ],
     coverUrl: '/images/literature/ba-tuoc-monte-cristo.jpg',
@@ -311,15 +311,26 @@ export const EXTRA_WORLD_LITERATURE: LiteraryWorkRecord[] = [
     plotAndThemesSummary:
       'Chàng thuyền phó trẻ Edmond Dantès bị ba kẻ đố kỵ hãm hại đẩy vào ngục tối pháo đài đảo Château d’If suốt 14 năm. Nhờ gặp Linh mục thông thái Faria trong đường hầm bí mật, chàng lĩnh hội mọi tri thức khoa học – ngôn ngữ và tấm bản đồ kho báu đảo Monte Cristo. Sau cuộc vượt ngục hy hữu, chàng quay về Paris trong thân phận Bá tước Monte Cristo quyền uy để trừng phạt công minh từng kẻ thủ ác và đền ơn gia đình ân nhân Morrel.',
     famousVietnameseExcerpt:
-      'Tâm điểm nghệ thuật: Cốt truyện cài cắm lớp lang bậc thầy suốt 117 chương và bài học triết lý sâu sắc ở hồi kết về sự chờ đợi, niềm hy vọng và giới hạn giữa công lý con người với lòng khoan dung.',
+      'Tâm điểm nghệ thuật: Cốt truyện cài cắm lớp lang bậc thầy và bài học triết lý sâu sắc ở hồi kết về sự chờ đợi, niềm hy vọng và giới hạn giữa công lý con người với lòng khoan dung.',
     literaryAndHistoricalImpact:
-      'Kiệt tác tiểu thuyết đăng báo kỳ (Feuilleton) hấp dẫn bậc nhất thế kỷ 19, được Hồ Biểu Chánh phóng tác thành tiểu thuyết Việt ngữ "Chúa Tàu Kim Quy" năm 1922.',
+      'Kiệt tác tiểu thuyết đăng báo kỳ (Feuilleton) hấp dẫn bậc nhất thế kỷ 19, được Gilbert Trần Chánh Chiếu dịch ra quốc ngữ từ năm 1907 với nhan đề "Tiền căn báo hậu" và Hồ Biểu Chánh phóng tác thành "Chúa Tàu Kim Quy" năm 1922.',
     relatedWarIds: ['napoleonic-wars'],
     relatedCommanderIds: ['napoleon-bonaparte'],
     sourceConfig: {
-      kind: 'gutenberg',
-      lang: 'en',
-      gutenbergId: 1184,
+      kind: 'wikisource-pages',
+      lang: 'vi',
+      pages: [
+        { title: 'Lời Tựa — Tiền Căn Báo Hậu (Bá Tước Monte Cristo)', page: 'Tiền căn báo hậu/Tựa' },
+        ...[
+          'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X',
+          'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX',
+          'XXI', 'XXII', 'XXIII', 'XXIV', 'XXV', 'XXVI', 'XXVII', 'XXVIII', 'XXIX', 'XXX',
+          'XXXI', 'XXXII', 'XXXIII', 'XXXIV', 'XXXV',
+        ].map((roman, idx) => ({
+          title: `Chương ${idx + 1} (${roman}) — Tiền Căn Báo Hậu`,
+          page: `Tiền căn báo hậu/${roman}`,
+        })),
+      ],
     },
   },
   {
