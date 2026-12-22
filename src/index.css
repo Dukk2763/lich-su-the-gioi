@@ -454,13 +454,16 @@ html.theme-parchment .leaflet-popup-content-wrapper * {
    MOBILE & TABLET RESPONSIVE POLISH (320px -> 1024px+)
    ========================================================================== */
 @media (max-width: 639px) {
-  /* Prevent iOS Safari auto-zoom when focusing inputs */
+  /* Prevent iOS Safari auto-zoom on search/text inputs without blowing up compact player selects */
   input[type="text"],
   input[type="search"],
   input[type="number"],
-  select,
   textarea {
     font-size: 16px !important;
+  }
+
+  .audiobook-compact select {
+    font-size: 12px !important;
   }
 
   /* Keep Leaflet popups & tooltips safely inside narrow mobile viewports */

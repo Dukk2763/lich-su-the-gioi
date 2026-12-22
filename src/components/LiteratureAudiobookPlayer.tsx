@@ -1,5 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { formatTextForVietnameseSpeech } from '../utils/vietnameseSpeech';
+import {
+  formatTextForVietnameseSpeech,
+  getNaturalPauseMs,
+  pickBestVietnameseVoice,
+} from '../utils/vietnameseSpeech';
 import {
   Headphones,
   Loader2,
@@ -7,6 +11,7 @@ import {
   Play,
   SkipBack,
   SkipForward,
+  SlidersHorizontal,
   Square,
   Timer,
   Volume2,
@@ -90,8 +95,9 @@ function splitParagraphIntoSpeechChunks(text: string, lang: string): string[] {
           }
         }
         if (sub) packed.push(sub);
-      } else if (buf && buf.length + 2 + cl.length <= 180) {
-        buf = `${buf}, ${cl}`;
+      } else if (buf && buf.length + 1 + cl.length <= 180) {
+        const sep = /[,.;:!?…]$/.test(buf) ? ' ' : ', ';
+        buf = `${buf}${sep}${cl}`;
       } else {
         if (buf) packed.push(buf);
         buf = cl;
@@ -174,6 +180,7 @@ export const LiteratureAudiobookPlayer: React.FC<LiteratureAudiobookPlayerProps>
   const [currentParaIdx, setCurrentParaIdx] = useState<number>(0);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [selectedVoiceURI, setSelectedVoiceURI] = useState<string>('');
+  const [showMobileControls, setShowMobileControls] = useState<boolean>(false);
 
   const sessionRef = useRef<number>(0);
   const audioElRef = useRef<HTMLAudioElement | null>(null);
@@ -325,10 +332,14 @@ export const LiteratureAudiobookPlayer: React.FC<LiteratureAudiobookPlayerProps>
             lang
           )}&text=${encodeURIComponent(chunkText)}`
         );
-        if (!res.ok) {
-          throw new Error(`TTS HTTP ${res.status}`);
+        const contentType = res.headers.get('content-type') || '';
+        if (!res.ok || !contentType.includes('audio')) {
+          throw new Error(`TTS unavailable (${res.status} ${contentType})`);
         }
         const blob = await res.blob();
+        if (blob.size < 128) {
+          throw new Error('TTS empty audio');
+        }
         const objUrl = URL.createObjectURL(blob);
         if (blobCacheRef.current.size >= 70) {
           const oldestKey = blobCacheRef.current.keys().next().value;
@@ -397,13 +408,23 @@ export const LiteratureAudiobookPlayer: React.FC<LiteratureAudiobookPlayerProps>
         }
 
         let cIdx = 0;
+        const bestVoice =
+          chosenVoice ||
+          (effectiveLang === 'vi' ? pickBestVietnameseVoice(voices) : null);
+
         const nextChunk = () => {
           if (sessionRef.current !== session) return;
           if (cIdx >= chunks.length) {
-            playParagraph(pIdx + 1);
+            const paraPause = Math.round(420 / Math.max(0.7, speedRef.current));
+            window.setTimeout(() => {
+              if (sessionRef.current === session) {
+                playParagraph(pIdx + 1);
+              }
+            }, paraPause);
             return;
           }
-          const utter = new SpeechSynthesisUtterance(chunks[cIdx]);
+          const currentText = chunks[cIdx];
+          const utter = new SpeechSynthesisUtterance(currentText);
           utter.lang =
             effectiveLang === 'zh'
               ? 'zh-CN'
@@ -414,11 +435,15 @@ export const LiteratureAudiobookPlayer: React.FC<LiteratureAudiobookPlayerProps>
               : 'vi-VN';
           utter.rate = speedRef.current;
           utter.volume = mutedRef.current ? 0 : volumeRef.current;
-          if (chosenVoice) utter.voice = chosenVoice;
+          if (bestVoice) utter.voice = bestVoice;
           utter.onend = () => {
             if (sessionRef.current !== session) return;
-            cIdx += 1;
-            nextChunk();
+            const pauseMs = getNaturalPauseMs(currentText, speedRef.current);
+            window.setTimeout(() => {
+              if (sessionRef.current !== session) return;
+              cIdx += 1;
+              nextChunk();
+            }, pauseMs);
           };
           utter.onerror = (ev) => {
             if (sessionRef.current !== session) return;
@@ -521,7 +546,12 @@ export const LiteratureAudiobookPlayer: React.FC<LiteratureAudiobookPlayerProps>
         const playChunkIdx = async (cIdx: number) => {
           if (sessionRef.current !== session) return;
           if (cIdx >= chunks.length) {
-            playParagraphCloud(pIdx + 1);
+            const paraPause = Math.round(420 / Math.max(0.7, speedRef.current));
+            window.setTimeout(() => {
+              if (sessionRef.current === session) {
+                playParagraphCloud(pIdx + 1);
+              }
+            }, paraPause);
             return;
           }
 
@@ -547,7 +577,12 @@ export const LiteratureAudiobookPlayer: React.FC<LiteratureAudiobookPlayerProps>
 
             audio.onended = () => {
               if (sessionRef.current !== session) return;
-              playChunkIdx(cIdx + 1);
+              const pauseMs = getNaturalPauseMs(chunks[cIdx], speedRef.current);
+              window.setTimeout(() => {
+                if (sessionRef.current === session) {
+                  playChunkIdx(cIdx + 1);
+                }
+              }, pauseMs);
             };
             audio.onerror = () => {
               if (sessionRef.current !== session) return;
@@ -687,7 +722,7 @@ export const LiteratureAudiobookPlayer: React.FC<LiteratureAudiobookPlayerProps>
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         {/* Left: Audiobook Brand & Transport Buttons */}
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-extrabold">
+          <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-extrabold">
             <Headphones className="w-3.5 h-3.5 shrink-0" />
             <span>Đài Nghe Đọc Truyện</span>
           </span>
@@ -764,10 +799,25 @@ export const LiteratureAudiobookPlayer: React.FC<LiteratureAudiobookPlayerProps>
           )}
 
           {/* Paragraph Progress Pill */}
-          <span className="text-[11px] font-mono-num font-bold text-emerald-300 bg-slate-950/90 border border-slate-800 px-2.5 py-1 rounded-lg">
-            Đoạn {Math.min(currentParaIdx + 1, Math.max(activeParagraphs.length, 1))} /{' '}
+          <span className="text-[11px] font-mono-num font-bold text-emerald-300 bg-slate-950/90 border border-slate-800 px-2 py-1 rounded-lg whitespace-nowrap">
+            {Math.min(currentParaIdx + 1, Math.max(activeParagraphs.length, 1))}/
             {activeParagraphs.length} ({progressPct}%)
           </span>
+
+          {/* Mobile Compact Settings Toggle */}
+          <button
+            type="button"
+            onClick={() => setShowMobileControls((v) => !v)}
+            className={`sm:hidden inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition ${
+              showMobileControls
+                ? 'bg-amber-500/20 text-amber-200 border-amber-400/50'
+                : 'bg-slate-900 text-slate-300 border-slate-700'
+            }`}
+            title="Mở/ẩn tùy chỉnh tốc độ, giọng đọc và hẹn giờ"
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+            <span>{showMobileControls ? 'Ẩn' : 'Cài đặt'}</span>
+          </button>
 
           {/* For foreign-language chapters, 1-click toggle to listen to Vietnamese Guide */}
           {language !== 'vi' &&
@@ -799,8 +849,12 @@ export const LiteratureAudiobookPlayer: React.FC<LiteratureAudiobookPlayerProps>
             )}
         </div>
 
-        {/* Right: Speed, Engine/Voice, Auto-Next-Chapter, Auto-Scroll & Sleep Timer */}
-        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+        {/* Right: Speed, Engine/Voice, Auto-Next-Chapter, Auto-Scroll & Sleep Timer (Collapsible on mobile!) */}
+        <div
+          className={`audiobook-compact ${
+            showMobileControls ? 'flex' : 'hidden sm:flex'
+          } flex-wrap items-center gap-1.5 text-[11px]`}
+        >
           {/* Playback Speed */}
           <label className="inline-flex items-center gap-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-slate-200 font-bold">
             <span className="text-slate-400">Tốc độ:</span>

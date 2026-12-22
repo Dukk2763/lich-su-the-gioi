@@ -31,7 +31,9 @@ import {
   Landmark,
   Sparkles,
   Calendar,
+  ChevronDown,
   ChevronRight,
+  ChevronUp,
   Flame,
   Shield,
   Crown,
@@ -417,6 +419,7 @@ export function App() {
     null
   );
   const [isSubViewModalOpen, setIsSubViewModalOpen] = useState(false);
+  const [isMobileNavCollapsed, setIsMobileNavCollapsed] = useState(false);
   const [lightboxState, setLightboxState] = useState<{
     items: MediaItem[];
     index: number;
@@ -1520,6 +1523,32 @@ export function App() {
 
             <button
               type="button"
+              onClick={() => setIsMobileNavCollapsed((prev) => !prev)}
+              className={`md:hidden no-print inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                isMobileNavCollapsed
+                  ? 'bg-amber-500/15 text-amber-300 border-amber-500/45'
+                  : 'bg-[#191815] text-stone-300 border-stone-800 hover:border-stone-700'
+              }`}
+              title={
+                isMobileNavCollapsed
+                  ? 'Hiện thanh chuyên mục'
+                  : 'Ẩn bớt thanh chuyên mục để mở rộng màn hình'
+              }
+              aria-label={
+                isMobileNavCollapsed
+                  ? 'Hiện thanh chuyên mục'
+                  : 'Ẩn bớt thanh chuyên mục'
+              }
+            >
+              {isMobileNavCollapsed ? (
+                <ChevronDown className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronUp className="w-3.5 h-3.5" />
+              )}
+            </button>
+
+            <button
+              type="button"
               onClick={() => setIsDirectoryOpen((prev) => !prev)}
               className={`no-print inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                 isDirectoryOpen
@@ -1607,7 +1636,9 @@ export function App() {
         {/* Tier 2A: 5 Editorial Section Tabs */}
         <nav
           aria-label="Danh mục chính"
-          className="border-t border-stone-800/80 bg-[#141311]"
+          className={`border-t border-stone-800/80 bg-[#141311] ${
+            isMobileNavCollapsed ? 'hidden md:block' : ''
+          }`}
         >
           <div className="max-w-7xl mx-auto px-2 sm:px-6 flex items-center gap-0.5 sm:gap-1 overflow-x-auto touch-pan-x [scrollbar-width:none] [-webkit-overflow-scrolling:touch]">
             {NAV_GROUPS.map((group) => {
@@ -1639,7 +1670,11 @@ export function App() {
         </nav>
 
         {/* Tier 2B: Sub-modules of Active Editorial Section */}
-        <div className="border-t border-stone-800/60 bg-[#100f0e]">
+        <div
+          className={`border-t border-stone-800/60 bg-[#100f0e] ${
+            isMobileNavCollapsed ? 'hidden md:block' : ''
+          }`}
+        >
           <div className="max-w-7xl mx-auto px-2.5 sm:px-6 py-1.5 flex items-center gap-1 overflow-x-auto touch-pan-x [scrollbar-width:none] [-webkit-overflow-scrolling:touch]">
             {activeGroup.items.map((item) => {
               const active = isNavEntryActive(item);

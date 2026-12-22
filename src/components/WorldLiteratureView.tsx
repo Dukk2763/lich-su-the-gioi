@@ -156,6 +156,7 @@ export const WorldLiteratureView: React.FC<WorldLiteratureViewProps> = ({
   const [tocSearch, setTocSearch] = useState('');
   const [inTextFilter, setInTextFilter] = useState('');
   const [showMobileToc, setShowMobileToc] = useState(false);
+  const [hideReaderChrome, setHideReaderChrome] = useState(false);
 
   // Reader Typography & Paper Theme
   const [paperTheme, setPaperTheme] = useState<ReaderPaperTheme>('sepia');
@@ -1459,19 +1460,57 @@ export const WorldLiteratureView: React.FC<WorldLiteratureViewProps> = ({
       {readerOpen && (
         <div
           onClick={closeReader}
-          className="fixed inset-0 z-[80] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-5"
+          className="fixed inset-0 z-[80] bg-black/85 backdrop-blur-md flex items-center justify-center p-0 sm:p-5"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-7xl h-[94vh] rounded-3xl border border-amber-500/40 bg-[#0a0f1c] shadow-[0_25px_90px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col"
+            className="w-full max-w-7xl h-[100dvh] sm:h-[94vh] rounded-none sm:rounded-3xl border-0 sm:border border-amber-500/40 bg-[#0a0f1c] shadow-[0_25px_90px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col"
           >
+            {/* Slim Collapsed Bar when Top Chrome is Hidden (maximizes reading space on mobile) */}
+            {hideReaderChrome && (
+              <div className="px-2.5 sm:px-5 py-1.5 bg-[#10172a] border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+                <div className="flex items-center gap-1.5 min-w-0 flex-1">
+                  <button
+                    type="button"
+                    onClick={closeReader}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-amber-500 text-slate-200 hover:text-slate-950 border border-slate-700 text-[11px] font-extrabold cursor-pointer transition shrink-0 whitespace-nowrap"
+                  >
+                    <ArrowLeft className="w-3 h-3" />
+                    <span>Tủ sách</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowMobileToc((v) => !v)}
+                    className="lg:hidden inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900 text-amber-300 border border-slate-700 text-[11px] font-bold cursor-pointer shrink-0 whitespace-nowrap"
+                  >
+                    <List className="w-3 h-3" />
+                    <span>{tocList.length}</span>
+                  </button>
+                  <span className="text-[11px] font-bold text-amber-200 truncate">
+                    {chapterData?.chapter_title || activeWork?.shortName || 'Đang đọc...'}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setHideReaderChrome(false)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/45 text-[11px] font-extrabold cursor-pointer shrink-0 whitespace-nowrap"
+                  title="Hiện thanh điều khiển & đài đọc truyện"
+                >
+                  <ChevronDown className="w-3.5 h-3.5" />
+                  <span>Hiện khung</span>
+                </button>
+              </div>
+            )}
+
+            {/* Collapsible Top Chrome Wrapper (uses CSS hidden so Audiobook Player stays mounted & keeps playing!) */}
+            <div className={hideReaderChrome ? 'hidden' : 'shrink-0'}>
             {/* Top E-Reader Control Bar */}
-            <div className="px-4 sm:px-6 py-3 bg-[#10172a] border-b border-slate-800 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
-              <div className="flex items-center gap-2.5 min-w-0 flex-1">
+            <div className="px-3 sm:px-6 py-2.5 sm:py-3 bg-[#10172a] border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
+              <div className="flex items-center gap-2 min-w-0 flex-1">
                 <button
                   type="button"
                   onClick={closeReader}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-amber-500 text-slate-200 hover:text-slate-950 border border-slate-700 text-xs font-extrabold cursor-pointer transition shrink-0"
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-amber-500 text-slate-200 hover:text-slate-950 border border-slate-700 text-xs font-extrabold cursor-pointer transition shrink-0 whitespace-nowrap"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Tủ sách</span>
@@ -1480,13 +1519,13 @@ export const WorldLiteratureView: React.FC<WorldLiteratureViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowMobileToc((v) => !v)}
-                  className="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900 text-amber-300 border border-slate-700 text-xs font-bold cursor-pointer"
+                  className="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900 text-amber-300 border border-slate-700 text-xs font-bold cursor-pointer shrink-0 whitespace-nowrap"
                 >
-                  <List className="w-3.5 h-3.5" />
+                  <List className="w-3.5 h-3.5 shrink-0" />
                   <span>Mục lục ({tocList.length})</span>
                 </button>
 
-                <div className="min-w-0">
+                <div className="min-w-0 hidden xs:block sm:block">
                   <div className="text-xs sm:text-sm font-extrabold text-white truncate">
                     {activeWork
                       ? activeWork.shortName
@@ -1604,6 +1643,16 @@ export const WorldLiteratureView: React.FC<WorldLiteratureViewProps> = ({
 
                 <button
                   type="button"
+                  onClick={() => setHideReaderChrome(true)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-500/40 text-xs font-extrabold cursor-pointer transition whitespace-nowrap"
+                  title="Thu gọn khung điều khiển & đài đọc để mở rộng màn hình đọc"
+                >
+                  <ChevronUp className="w-3.5 h-3.5" />
+                  <span>Ẩn khung</span>
+                </button>
+
+                <button
+                  type="button"
                   onClick={closeReader}
                   className="p-1.5 rounded-xl bg-slate-900 hover:bg-rose-600 text-slate-300 hover:text-white border border-slate-700 cursor-pointer transition"
                   title="Đóng trình đọc (Esc)"
@@ -1662,6 +1711,7 @@ export const WorldLiteratureView: React.FC<WorldLiteratureViewProps> = ({
                 onSwitchToGuideMode={() => setReaderSubMode('vietnamese-guide')}
               />
             )}
+            </div>
 
             {/* E-Reader Workspace: Left Chapter TOC + Right Reading Canvas */}
             <div className="flex-1 min-h-0 flex overflow-hidden relative">

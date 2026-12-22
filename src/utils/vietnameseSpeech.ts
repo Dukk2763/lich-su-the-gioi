@@ -215,56 +215,100 @@ export function formatTextForVietnameseSpeech(rawText: string): string[] {
     return Number.isNaN(n) ? match : numberToVietnameseWords(n);
   });
 
-  // 11. Dọn dẹp ký tự trang trí, ngoặc và tách thành các câu sạch không chứa dấu "." hay "," thừa
+  // 11. Dọn dẹp ký tự trang trí nhưng GIỮ NGUYÊN dấu câu tự nhiên (, . ; : ? ! …)
+  //     để giọng đọc AI/Neural nhận diện ngữ điệu lên-xuống giọng và ngắt nghỉ đúng nhịp!
   s = s
     .replace(/[•★✦⚔👑🏛️🪶✝️]/g, '; ')
-    .replace(/[()[\]"]/g, ', ')
-    .replace(/\s+/g, ' ');
+    .replace(/[""„‟«»]/g, '"')
+    .replace(/\s*\(\s*/g, ', ')
+    .replace(/\s*\)\s*/g, ', ')
+    .replace(/\[\s*|\s*\]/g, ' ')
+    .replace(/\.{3,}|…/g, '… ')
+    .replace(/\s*—\s*|\s*–\s*/g, ', ')
+    .replace(/\s+([,.;:!?…])/g, '$1')
+    .replace(/([,.;:!?…])(?=[^\s"'])/g, '$1 ')
+    .replace(/,{2,}/g, ',')
+    .replace(/\s+/g, ' ')
+    .trim();
 
-  // Tách thành từng câu theo dấu kết câu (. ! ? ;) để đọc mượt từng nhịp nghỉ tự nhiên,
-  // đồng thời xóa sạch dấu "." và "," khỏi chuỗi phát âm để bộ đọc không bao giờ đọc "chấm" hay "phẩy"
-  const rawSentences = s.split(/[.!?;]+/);
-  const cleanSentences: string[] = [];
+  // Tách thành từng câu hoàn chỉnh GIỮ NGUYÊN dấu kết câu (. ! ? ; …)
+  // giúp giọng đọc AI hạ giọng cuối câu trần thuật, lên giọng ở câu hỏi và nghỉ ngắn đúng dấu phẩy.
+  const rawSentences = s.match(/[^.!?;…]+[.!?;…]*\s*/g) || [s];
+  const naturalChunks: string[] = [];
 
-  for (const seg of rawSentences) {
-    // Tách thêm các mệnh đề quá dài theo dấu phẩy thành nhịp nghỉ ngắn tự nhiên
-    const subClauses = seg
-      .split(/,+/)
-      .map((c) =>
-        c
-          .replace(/[.,:;•/\\]+/g, ' ')
-          .replace(/\s+/g, ' ')
-          .trim()
-      )
-      .filter((c) => c.length > 0);
+  for (const raw of rawSentences) {
+    const sentence = raw
+      .replace(/^[,;:\s]+/, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!sentence || !/[a-zA-ZÀ-ỹ0-9]/.test(sentence)) continue;
 
-    if (subClauses.length === 0) continue;
+    // Nếu câu ngắn/vừa (<= 175 ký tự), giữ nguyên trọn câu kèm dấu phẩy & dấu chấm cuối câu
+    if (sentence.length <= 175) {
+      naturalChunks.push(sentence);
+      continue;
+    }
 
-    // Ghép các cụm quá ngắn (< 20 ký tự) bằng khoảng trắng tự nhiên,
-    // còn các mệnh đề đầy đủ đẩy thành từng nhịp đọc liên tiếp — tuyệt đối KHÔNG chứa ký tự "." hay ","
-    let buffer = '';
-    for (const clause of subClauses) {
-      if (!buffer) {
-        buffer = clause;
-      } else if (buffer.length < 20 || clause.length < 14) {
-        buffer = `${buffer} ${clause}`;
+    // Nếu câu quá dài (> 175 ký tự), tách nhẹ theo dấu phẩy/hai chấm nhưng vẫn giữ nguyên dấu phẩy cuối nhịp
+    const subParts = sentence.match(/[^,:]+[,:]*\s*/g) || [sentence];
+    let buf = '';
+    for (const part of subParts) {
+      const piece = part.trim();
+      if (!piece) continue;
+      if (!buf) {
+        buf = piece;
+      } else if (buf.length + 1 + piece.length <= 170) {
+        buf = `${buf} ${piece}`;
       } else {
-        cleanSentences.push(buffer);
-        buffer = clause;
+        naturalChunks.push(buf);
+        buf = piece;
       }
     }
-    if (buffer) {
-      cleanSentences.push(buffer);
-    }
+    if (buf) naturalChunks.push(buf);
   }
 
-  // Bảo vệ cuối: xóa tuyệt đối mọi dấu chấm "." và dấu phẩy "," còn sót lại
-  return cleanSentences
-    .map((line) =>
-      line
-        .replace(/[.,;:!?]+/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim()
-    )
-    .filter((line) => line.length > 0);
+  return naturalChunks
+    .map((line) => line.replace(/\s+/g, ' ').trim())
+    .filter((line) => /[a-zA-ZÀ-ỹ0-9]/.test(line));
+}
+
+/**
+ * Tính khoảng nghỉ tự nhiên (ms) sau mỗi câu đọc dựa theo dấu câu cuối câu,
+ * giúp nhịp đọc truyện giống người kể chuyện thật.
+ */
+export function getNaturalPauseMs(chunk: string, speed = 1): number {
+  const trimmed = (chunk || '').trim();
+  const rate = Math.max(0.65, Math.min(2.2, speed || 1));
+  if (/[.!?…]["']?$/.test(trimmed)) return Math.round(380 / rate);
+  if (/[;:]["']?$/.test(trimmed)) return Math.round(240 / rate);
+  if (/,["']?$/.test(trimmed)) return Math.round(150 / rate);
+  return Math.round(180 / rate);
+}
+
+/**
+ * Chấm điểm để tự động chọn giọng đọc AI / Neural tiếng Việt tự nhiên nhất trên thiết bị
+ * (ưu tiên Edge Neural HoaiMy / NamMinh, Apple Linh/Siri, Google Tiếng Việt).
+ */
+export function pickBestVietnameseVoice(
+  voices: SpeechSynthesisVoice[]
+): SpeechSynthesisVoice | null {
+  const viVoices = voices.filter((v) =>
+    v.lang.toLowerCase().replace('_', '-').startsWith('vi')
+  );
+  if (viVoices.length === 0) return null;
+
+  const score = (v: SpeechSynthesisVoice): number => {
+    const n = `${v.name} ${v.voiceURI}`.toLowerCase();
+    let pts = 0;
+    if (n.includes('natural') || n.includes('neural')) pts += 100;
+    if (n.includes('hoaimy') || n.includes('namminh')) pts += 80;
+    if (n.includes('enhanced') || n.includes('premium') || n.includes('siri')) pts += 70;
+    if (n.includes('linh')) pts += 50;
+    if (n.includes('google')) pts += 45;
+    if (n.includes('microsoft')) pts += 35;
+    if (!v.localService) pts += 15; // Cloud neural voices usually sound much more natural
+    return pts;
+  };
+
+  return [...viVoices].sort((a, b) => score(b) - score(a))[0] || viVoices[0];
 }
