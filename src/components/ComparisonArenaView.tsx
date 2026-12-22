@@ -331,15 +331,15 @@ export const ComparisonArenaView: React.FC<ComparisonArenaViewProps> = ({
             </div>
           </div>
 
-          {/* Side-by-Side Country Comparison Cards (Aligned Row-by-Row via Subgrid) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          {/* Side-by-Side Country Comparison Cards (Always 2 Parallel Columns + Row-Aligned) */}
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-5">
             {[
               { c: countryA, m: metricsA, accent: 'sky' as const },
               { c: countryB, m: metricsB, accent: 'rose' as const },
             ].map(({ c, m, accent }, idx) => (
               <div
                 key={`${c.id}-${idx}`}
-                className={`rounded-3xl border p-5 sm:p-6 grid grid-cols-1 min-w-0 overflow-hidden lg:row-span-4 lg:grid-rows-subgrid gap-y-4 bg-gradient-to-b from-[#12192c] to-[#0a0f1a] ${
+                className={`rounded-3xl border p-3 sm:p-6 grid grid-cols-1 min-w-0 overflow-hidden row-span-4 grid-rows-subgrid gap-y-3 sm:gap-y-4 bg-gradient-to-b from-[#12192c] to-[#0a0f1a] ${
                   accent === 'sky' ? 'border-sky-500/40' : 'border-rose-500/40'
                 }`}
               >
@@ -545,7 +545,7 @@ export const ComparisonArenaView: React.FC<ComparisonArenaViewProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-5">
             {[
               { cmd: commanderA, accent: 'sky' as const },
               { cmd: commanderB, accent: 'rose' as const },
@@ -554,7 +554,7 @@ export const ComparisonArenaView: React.FC<ComparisonArenaViewProps> = ({
               return (
                 <div
                   key={`${cmd.id}-${idx}`}
-                  className={`rounded-3xl border p-5 sm:p-6 grid grid-cols-1 min-w-0 overflow-hidden lg:row-span-4 lg:grid-rows-subgrid gap-y-4 bg-gradient-to-b from-[#12192c] to-[#0a0f1a] ${
+                  className={`rounded-3xl border p-3 sm:p-6 grid grid-cols-1 min-w-0 overflow-hidden row-span-4 grid-rows-subgrid gap-y-3 sm:gap-y-4 bg-gradient-to-b from-[#12192c] to-[#0a0f1a] ${
                     accent === 'sky' ? 'border-sky-500/40' : 'border-rose-500/40'
                   }`}
                 >
@@ -747,7 +747,7 @@ export const ComparisonArenaView: React.FC<ComparisonArenaViewProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-5">
             {[
               { w: warA, accent: 'sky' as const },
               { w: warB, accent: 'rose' as const },
@@ -768,7 +768,7 @@ export const ComparisonArenaView: React.FC<ComparisonArenaViewProps> = ({
               return (
                 <div
                   key={`${w.id}-${idx}`}
-                  className={`rounded-3xl border p-5 sm:p-6 grid grid-cols-1 min-w-0 overflow-hidden lg:row-span-5 lg:grid-rows-subgrid gap-y-4 bg-gradient-to-b from-[#12192c] to-[#0a0f1a] ${
+                  className={`rounded-3xl border p-3 sm:p-6 grid grid-cols-1 min-w-0 overflow-hidden row-span-5 grid-rows-subgrid gap-y-3 sm:gap-y-4 bg-gradient-to-b from-[#12192c] to-[#0a0f1a] ${
                     accent === 'sky' ? 'border-sky-500/40' : 'border-rose-500/40'
                   }`}
                 >

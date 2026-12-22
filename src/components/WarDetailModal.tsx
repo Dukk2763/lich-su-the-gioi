@@ -253,7 +253,7 @@ export const WarDetailModal: React.FC<WarDetailModalProps> = ({
     resolved: ReturnType<typeof resolveSideCommanders>
   ) => (
     <div
-      className={`h-full rounded-2xl bg-slate-950/80 border p-4 space-y-3 flex flex-col ${
+      className={`h-full min-w-0 rounded-2xl bg-slate-950/80 border p-2.5 sm:p-4 space-y-2.5 sm:space-y-3 flex flex-col ${
         isA ? 'border-sky-500/30' : 'border-rose-500/30'
       }`}
     >
@@ -414,13 +414,13 @@ export const WarDetailModal: React.FC<WarDetailModalProps> = ({
     valueText: string
   ) => (
     <div
-      className={`h-full rounded-2xl bg-[#101625] border p-4 flex flex-col justify-between ${
+      className={`h-full min-w-0 rounded-2xl bg-[#101625] border p-2.5 sm:p-4 flex flex-col justify-between ${
         isA ? 'border-sky-500/25' : 'border-rose-500/25'
       }`}
     >
       <div>
-        <div className="flex items-center justify-between gap-2 mb-1.5">
-          <span className={`text-xs font-bold uppercase tracking-wider ${labelColorClass}`}>
+        <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+          <span className={`text-[11px] sm:text-xs font-bold uppercase tracking-wider ${labelColorClass}`}>
             {label}
           </span>
           <span
@@ -431,7 +431,7 @@ export const WarDetailModal: React.FC<WarDetailModalProps> = ({
             {isA ? 'Phe A' : 'Phe B'}
           </span>
         </div>
-        <p className="text-sm text-slate-100 leading-relaxed font-medium">
+        <p className="text-xs sm:text-sm text-slate-100 leading-relaxed font-medium break-words">
           {valueText}
         </p>
       </div>
@@ -778,28 +778,28 @@ export const WarDetailModal: React.FC<WarDetailModalProps> = ({
               </span>
             </div>
 
-            {/* Row 1: Side Headers */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+            {/* Row 1: Side Headers — Always Side-by-Side (2 Parallel Columns) */}
+            <div className="grid grid-cols-2 gap-2 sm:gap-4 items-stretch">
               {renderHeaderBox(true, sideA, sideAResolved)}
               {renderHeaderBox(false, sideB, sideBResolved)}
             </div>
 
             {/* Row 2: Flags with Country/Empire Name */}
             {(sideAFlags.length > 0 || sideBFlags.length > 0) && (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+              <div className="grid grid-cols-2 gap-2 sm:gap-4 items-stretch">
                 {renderFlagsBox(true, sideAFlags)}
                 {renderFlagsBox(false, sideBFlags)}
               </div>
             )}
 
             {/* Row 3: Commanders & Marshals (Clickable Biography & Deeds for 100% Commanders) */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+            <div className="grid grid-cols-2 gap-2 sm:gap-4 items-stretch">
               {renderCommandersBox(true, sideAResolved)}
               {renderCommandersBox(false, sideBResolved)}
             </div>
 
             {/* Row 4: Troop Strength & Equipment Deployed */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+            <div className="grid grid-cols-2 gap-2 sm:gap-4 items-stretch">
               {renderStatRowBox(
                 true,
                 'Quân số & Trang bị triển khai',
@@ -815,7 +815,7 @@ export const WarDetailModal: React.FC<WarDetailModalProps> = ({
             </div>
 
             {/* Row 5: Human Casualties */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+            <div className="grid grid-cols-2 gap-2 sm:gap-4 items-stretch">
               {renderStatRowBox(
                 true,
                 'Thương vong nhân lực',
@@ -832,7 +832,7 @@ export const WarDetailModal: React.FC<WarDetailModalProps> = ({
 
             {/* Row 6: Equipment & Territorial Losses */}
             {hasEquipmentRow && (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+              <div className="grid grid-cols-2 gap-2 sm:gap-4 items-stretch">
                 {renderStatRowBox(
                   true,
                   'Tổn thất khí tài / Lãnh thổ',
