@@ -33,6 +33,11 @@ import {
 } from './ProgressiveListSentinel';
 import { pushUrlPath } from '../utils/router';
 import {
+  fetchCatalogChapterDirect,
+  fetchExternalBookChapterDirect,
+  searchExternalLiteratureDirect,
+} from '../utils/clientLiteratureFetcher';
+import {
   ArrowLeft,
   BookMarked,
   BookOpen,
@@ -225,21 +230,45 @@ export const WorldLiteratureView: React.FC<WorldLiteratureViewProps> = ({
       }
 
       try {
-        const res = await fetch(
-          `/api/db/literature/chapter?workId=${encodeURIComponent(
-            work.id
-          )}&chapterNo=${chNo}`
-        );
-        const data = await res.json();
-        if (!res.ok || !data.ok) {
-          throw new Error(
-            data?.error || 'Không tải được nội dung chương từ máy chủ.'
+        let resolved: {
+          chapter: LoadedChapterPayload;
+          toc: ChapterTocEntry[];
+          fromCache: boolean;
+        } | null = null;
+
+        try {
+          const res = await fetch(
+            `/api/db/literature/chapter?workId=${encodeURIComponent(
+              work.id
+            )}&chapterNo=${chNo}`
           );
+          const ct = res.headers.get('content-type') || '';
+          if (res.ok && ct.includes('application/json')) {
+            const data = await res.json();
+            if (data?.ok && data?.chapter) {
+              resolved = {
+                chapter: data.chapter,
+                toc: Array.isArray(data.toc) ? data.toc : [],
+                fromCache: Boolean(data.fromCache),
+              };
+            }
+          }
+        } catch {
+          // Local backend unavailable (e.g. GitHub Pages static hosting) -> fallback directly to browser CORS API
         }
-        setChapterData(data.chapter);
-        setTocList(Array.isArray(data.toc) ? data.toc : []);
-        setFromPgCache(Boolean(data.fromCache));
-        saveProgress(work.id, data.chapter.chapter_no, data.chapter.chapter_title);
+
+        if (!resolved) {
+          resolved = await fetchCatalogChapterDirect(work, chNo);
+        }
+
+        setChapterData(resolved.chapter);
+        setTocList(resolved.toc);
+        setFromPgCache(resolved.fromCache);
+        saveProgress(
+          work.id,
+          resolved.chapter.chapter_no,
+          resolved.chapter.chapter_title
+        );
         window.setTimeout(() => {
           readerScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
         }, 30);
@@ -266,20 +295,40 @@ export const WorldLiteratureView: React.FC<WorldLiteratureViewProps> = ({
       setShowMobileToc(false);
 
       try {
-        const res = await fetch(
-          `/api/db/literature/external-read?source=${encodeURIComponent(
-            hit.source
-          )}&externalId=${encodeURIComponent(hit.externalId)}&chapterNo=${chNo}`
-        );
-        const data = await res.json();
-        if (!res.ok || !data.ok) {
-          throw new Error(
-            data?.error || 'Không tải được nội dung sách từ nguồn mở rộng.'
+        let resolved: {
+          chapter: LoadedChapterPayload;
+          toc: ChapterTocEntry[];
+          fromCache: boolean;
+        } | null = null;
+
+        try {
+          const res = await fetch(
+            `/api/db/literature/external-read?source=${encodeURIComponent(
+              hit.source
+            )}&externalId=${encodeURIComponent(hit.externalId)}&chapterNo=${chNo}`
           );
+          const ct = res.headers.get('content-type') || '';
+          if (res.ok && ct.includes('application/json')) {
+            const data = await res.json();
+            if (data?.ok && data?.chapter) {
+              resolved = {
+                chapter: data.chapter,
+                toc: Array.isArray(data.toc) ? data.toc : [],
+                fromCache: Boolean(data.fromCache),
+              };
+            }
+          }
+        } catch {
+          // fallback directly to browser CORS API
         }
-        setChapterData(data.chapter);
-        setTocList(Array.isArray(data.toc) ? data.toc : []);
-        setFromPgCache(Boolean(data.fromCache));
+
+        if (!resolved) {
+          resolved = await fetchExternalBookChapterDirect(hit);
+        }
+
+        setChapterData(resolved.chapter);
+        setTocList(resolved.toc);
+        setFromPgCache(resolved.fromCache);
         window.setTimeout(() => {
           readerScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
         }, 30);
@@ -388,12 +437,26 @@ export const WorldLiteratureView: React.FC<WorldLiteratureViewProps> = ({
     setExtLoading(true);
     setExtSearchedOnce(true);
     try {
-      const res = await fetch(
-        `/api/db/literature/search?q=${encodeURIComponent(q)}`
-      );
-      const data = await res.json();
-      setExtViResults(Array.isArray(data?.viWikisource) ? data.viWikisource : []);
-      setExtGutenbergResults(Array.isArray(data?.gutenberg) ? data.gutenberg : []);
+      let handled = false;
+      try {
+        const res = await fetch(
+          `/api/db/literature/search?q=${encodeURIComponent(q)}`
+        );
+        const ct = res.headers.get('content-type') || '';
+        if (res.ok && ct.includes('application/json')) {
+          const data = await res.json();
+          setExtViResults(Array.isArray(data?.viWikisource) ? data.viWikisource : []);
+          setExtGutenbergResults(Array.isArray(data?.gutenberg) ? data.gutenberg : []);
+          handled = true;
+        }
+      } catch {
+        // fallback to direct CORS search
+      }
+      if (!handled) {
+        const direct = await searchExternalLiteratureDirect(q);
+        setExtViResults(direct.viWikisource);
+        setExtGutenbergResults(direct.gutenberg);
+      }
     } catch {
       setExtViResults([]);
       setExtGutenbergResults([]);
@@ -826,17 +889,34 @@ export const WorldLiteratureView: React.FC<WorldLiteratureViewProps> = ({
               <button
                 key={kw}
                 type="button"
-                onClick={() => {
+                onClick={async () => {
                   setExtQuery(kw);
                   setExtLoading(true);
                   setExtSearchedOnce(true);
-                  fetch(`/api/db/literature/search?q=${encodeURIComponent(kw)}`)
-                    .then((r) => r.json())
-                    .then((d) => {
+                  try {
+                    const r = await fetch(`/api/db/literature/search?q=${encodeURIComponent(kw)}`);
+                    const ct = r.headers.get('content-type') || '';
+                    if (r.ok && ct.includes('application/json')) {
+                      const d = await r.json();
                       setExtViResults(d?.viWikisource || []);
                       setExtGutenbergResults(d?.gutenberg || []);
-                    })
-                    .finally(() => setExtLoading(false));
+                    } else {
+                      const direct = await searchExternalLiteratureDirect(kw);
+                      setExtViResults(direct.viWikisource);
+                      setExtGutenbergResults(direct.gutenberg);
+                    }
+                  } catch {
+                    try {
+                      const direct = await searchExternalLiteratureDirect(kw);
+                      setExtViResults(direct.viWikisource);
+                      setExtGutenbergResults(direct.gutenberg);
+                    } catch {
+                      setExtViResults([]);
+                      setExtGutenbergResults([]);
+                    }
+                  } finally {
+                    setExtLoading(false);
+                  }
                 }}
                 className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-sky-500/20 text-slate-200 hover:text-sky-200 border border-slate-800 hover:border-sky-400/50 cursor-pointer transition"
               >
