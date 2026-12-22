@@ -6,6 +6,11 @@
  * and static GitHub Pages) with persistent localStorage caching for 0ms repeat opens.
  */
 
+import {
+  polishVietnameseLiteraryStyle,
+  stripWikisourceBoilerplate,
+} from './literaryStylePolisher';
+
 export interface TranslatedChapterResult {
   title: string;
   content: string;
@@ -208,7 +213,8 @@ export async function translateChapterToVietnamese(params: {
   }
 
   const sl = normalizeSourceLang(params.sourceLang);
-  const batches = buildParagraphBatches(params.content, 950);
+  const cleanedSource = stripWikisourceBoilerplate(params.content);
+  const batches = buildParagraphBatches(cleanedSource, 950);
   const totalSteps = batches.length + 1; // +1 for title
   let completed = 0;
   let usedProvider = 'Google Dịch Tự Động';
@@ -244,8 +250,8 @@ export async function translateChapterToVietnamese(params: {
   }
 
   const result: TranslatedChapterResult = {
-    title: translatedTitle,
-    content: translatedBlocks.join('\n\n'),
+    title: polishVietnameseLiteraryStyle(translatedTitle),
+    content: polishVietnameseLiteraryStyle(translatedBlocks.join('\n\n')),
     provider: usedProvider,
   };
 

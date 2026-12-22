@@ -1,4 +1,49 @@
 import type { LiteraryWorkRecord } from '../data/worldLiterature';
+import { stripWikisourceBoilerplate } from './literaryStylePolisher';
+
+export interface BundledVietnameseBook {
+  workId: string;
+  sourceName: string;
+  language: string;
+  chapters: Record<string, { title: string; content: string }>;
+}
+
+const BUNDLED_BOOK_IDS = new Set([
+  'lieu-trai-chi-di',
+  'tay-du-ky',
+  'thuy-hu',
+  'hong-lau-mong',
+  'phong-than-dien-nghia',
+]);
+
+const bundledBookCache = new Map<string, BundledVietnameseBook | null>();
+
+export async function loadBundledVietnameseBook(
+  workId: string
+): Promise<BundledVietnameseBook | null> {
+  if (!BUNDLED_BOOK_IDS.has(workId)) return null;
+  if (bundledBookCache.has(workId)) {
+    return bundledBookCache.get(workId) || null;
+  }
+  try {
+    const base =
+      (import.meta as unknown as { env?: { BASE_URL?: string } }).env
+        ?.BASE_URL || '/';
+    const url = `${base.endsWith('/') ? base : `${base}/`}books/${workId}.json`;
+    const res = await fetch(url);
+    const ct = res.headers.get('content-type') || '';
+    if (!res.ok || !ct.includes('application/json')) {
+      bundledBookCache.set(workId, null);
+      return null;
+    }
+    const data = (await res.json()) as BundledVietnameseBook;
+    bundledBookCache.set(workId, data);
+    return data;
+  } catch {
+    bundledBookCache.set(workId, null);
+    return null;
+  }
+}
 
 export interface ClientTocEntry {
   chapter_no: number;
@@ -106,7 +151,7 @@ async function fetchWikisourcePageDirect(
     throw new Error(json.error.info || 'Không tìm thấy trang trên Wikisource.');
   }
   const html: string = json?.parse?.text?.['*'] || '';
-  const text = cleanWikisourceHtmlToText(html);
+  const text = stripWikisourceBoilerplate(cleanWikisourceHtmlToText(html));
   const url = `https://${host}/wiki/${encodeURIComponent(
     pageTitle.replace(/ /g, '_')
   )}`;
@@ -143,18 +188,69 @@ export async function fetchCatalogChapterDirect(
   chapterNo: number
 ): Promise<ClientChapterResponse> {
   const cfg = work.sourceConfig;
+  const bundled = await loadBundledVietnameseBook(work.id);
+
+  // Build TOC (enriching with bundled Vietnamese chapter titles when available)
+  const buildTocWithBundled = (): ClientTocEntry[] => {
+    if (cfg.kind === 'wikisource-pages' && Array.isArray(cfg.pages) && cfg.pages.length > 0) {
+      return cfg.pages.map((p, idx) => {
+        const chNum = idx + 1;
+        const bundledCh = bundled?.chapters?.[String(chNum)];
+        return {
+          chapter_no: chNum,
+          chapter_title: bundledCh ? bundledCh.title : p.title,
+          language: bundledCh ? 'vi' : p.lang || cfg.lang || 'vi',
+          source_name: bundledCh
+            ? bundled.sourceName
+            : `${(p.lang || cfg.lang || 'vi').toUpperCase()} Wikisource`,
+        };
+      });
+    }
+    if (bundled) {
+      return Object.keys(bundled.chapters)
+        .map(Number)
+        .sort((a, b) => a - b)
+        .map((num) => ({
+          chapter_no: num,
+          chapter_title: bundled.chapters[String(num)].title,
+          language: 'vi',
+          source_name: bundled.sourceName,
+        }));
+    }
+    return [];
+  };
+
+  // Priority #1: Instant 0ms pre-translated Vietnamese literary edition
+  const bundledChapter = bundled?.chapters?.[String(chapterNo)];
+  if (bundled && bundledChapter) {
+    const toc = buildTocWithBundled();
+    return {
+      chapter: {
+        id: `${work.id}::ch-${chapterNo}`,
+        work_id: work.id,
+        chapter_no: chapterNo,
+        chapter_title: bundledChapter.title,
+        language: 'vi',
+        source_name: bundled.sourceName,
+        source_url:
+          cfg.kind === 'wikisource-pages' && cfg.pages?.[chapterNo - 1]
+            ? `https://${cfg.pages[chapterNo - 1].lang || cfg.lang || 'zh'}.wikisource.org/wiki/${encodeURIComponent(
+                cfg.pages[chapterNo - 1].page.replace(/ /g, '_')
+              )}`
+            : 'https://vi.wikisource.org',
+        content: bundledChapter.content,
+      },
+      toc,
+      fromCache: true,
+    };
+  }
 
   if (cfg.kind === 'wikisource-pages' && Array.isArray(cfg.pages) && cfg.pages.length > 0) {
     const safeIdx = Math.min(Math.max(1, chapterNo), cfg.pages.length) - 1;
     const target = cfg.pages[safeIdx];
     const lang = target.lang || cfg.lang || 'vi';
 
-    const toc: ClientTocEntry[] = cfg.pages.map((p, idx) => ({
-      chapter_no: idx + 1,
-      chapter_title: p.title,
-      language: p.lang || cfg.lang || 'vi',
-      source_name: `${(p.lang || cfg.lang || 'vi').toUpperCase()} Wikisource`,
-    }));
+    const toc = buildTocWithBundled();
 
     try {
       const { text, url } = await fetchWikisourcePageDirect(lang, target.page);

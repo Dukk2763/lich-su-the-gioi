@@ -35,6 +35,7 @@ import { pushUrlPath } from '../utils/router';
 import {
   fetchCatalogChapterDirect,
   fetchExternalBookChapterDirect,
+  loadBundledVietnameseBook,
   searchExternalLiteratureDirect,
 } from '../utils/clientLiteratureFetcher';
 import {
@@ -256,25 +257,33 @@ export const WorldLiteratureView: React.FC<WorldLiteratureViewProps> = ({
           fromCache: boolean;
         } | null = null;
 
-        try {
-          const res = await fetch(
-            `/api/db/literature/chapter?workId=${encodeURIComponent(
-              work.id
-            )}&chapterNo=${chNo}`
-          );
-          const ct = res.headers.get('content-type') || '';
-          if (res.ok && ct.includes('application/json')) {
-            const data = await res.json();
-            if (data?.ok && data?.chapter) {
-              resolved = {
-                chapter: data.chapter,
-                toc: Array.isArray(data.toc) ? data.toc : [],
-                fromCache: Boolean(data.fromCache),
-              };
+        // Priority #1: Instant 0ms bundled Vietnamese literary edition (works on both localhost and GitHub Pages)
+        const bundledBook = await loadBundledVietnameseBook(work.id);
+        if (bundledBook?.chapters?.[String(chNo)]) {
+          resolved = await fetchCatalogChapterDirect(work, chNo);
+        }
+
+        if (!resolved) {
+          try {
+            const res = await fetch(
+              `/api/db/literature/chapter?workId=${encodeURIComponent(
+                work.id
+              )}&chapterNo=${chNo}`
+            );
+            const ct = res.headers.get('content-type') || '';
+            if (res.ok && ct.includes('application/json')) {
+              const data = await res.json();
+              if (data?.ok && data?.chapter) {
+                resolved = {
+                  chapter: data.chapter,
+                  toc: Array.isArray(data.toc) ? data.toc : [],
+                  fromCache: Boolean(data.fromCache),
+                };
+              }
             }
+          } catch {
+            // Local backend unavailable (e.g. GitHub Pages static hosting) -> fallback directly to browser CORS API
           }
-        } catch {
-          // Local backend unavailable (e.g. GitHub Pages static hosting) -> fallback directly to browser CORS API
         }
 
         if (!resolved) {
@@ -487,6 +496,55 @@ export const WorldLiteratureView: React.FC<WorldLiteratureViewProps> = ({
     readerSubMode,
     translatedChapter?.key,
     translateRetryToken,
+  ]);
+
+  // Background prefetch & pre-translate NEXT chapter so turning pages is 0ms in Vietnamese
+  useEffect(() => {
+    if (
+      !readerOpen ||
+      !activeWork ||
+      !preferVietnameseTranslation ||
+      loadingChapter ||
+      translatingVi
+    ) {
+      return;
+    }
+    const nextNo = activeChapterNo + 1;
+    if (tocList.length > 0 && nextNo > tocList.length) return;
+    if (activeWork.sourceConfig.lang === 'vi') return;
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      try {
+        const nextRes = await fetchCatalogChapterDirect(activeWork, nextNo);
+        if (controller.signal.aborted) return;
+        if (nextRes.chapter.language === 'vi') return; // Already bundled in Vietnamese
+        const nextKey = `${nextRes.chapter.work_id}::ch-${nextRes.chapter.chapter_no}::${nextRes.chapter.language}`;
+        if (getCachedVietnameseTranslation(nextKey)) return;
+        await translateChapterToVietnamese({
+          cacheKey: nextKey,
+          sourceLang: nextRes.chapter.language,
+          title: nextRes.chapter.chapter_title,
+          content: nextRes.chapter.content,
+          signal: controller.signal,
+        });
+      } catch {
+        // Silent background prefetch
+      }
+    }, 1400);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [
+    readerOpen,
+    activeWork,
+    activeChapterNo,
+    tocList.length,
+    preferVietnameseTranslation,
+    loadingChapter,
+    translatingVi,
   ]);
 
   // Auto-start audiobook once chapter finishes loading (and Vietnamese translation finishes if foreign)
