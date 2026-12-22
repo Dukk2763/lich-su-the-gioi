@@ -29,9 +29,10 @@ export interface ClientExternalHit {
   sourceLabel: string;
   externalId: string;
   title: string;
+  language: string;
   author?: string;
   snippet?: string;
-  url?: string;
+  url: string;
 }
 
 function cleanWikisourceHtmlToText(html: string): string {
@@ -300,6 +301,7 @@ export async function searchExternalLiteratureDirect(query: string): Promise<{
           sourceLabel: 'Wikisource Tiếng Việt',
           externalId: String(s.title),
           title: String(s.title),
+          language: 'vi',
           snippet: String(s.snippet || '').replace(/<[^>]+>/g, ''),
           url: `https://vi.wikisource.org/wiki/${encodeURIComponent(
             String(s.title).replace(/ /g, '_')
@@ -314,6 +316,7 @@ export async function searchExternalLiteratureDirect(query: string): Promise<{
           sourceLabel: 'Project Gutenberg',
           externalId: String(b.id),
           title: String(b.title),
+          language: Array.isArray(b.languages) && b.languages[0] ? String(b.languages[0]) : 'en',
           author: Array.isArray(b.authors)
             ? b.authors.map((a: any) => a.name).join(', ')
             : undefined,
