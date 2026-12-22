@@ -17,6 +17,7 @@ import {
   parseLocationToRoute,
   pushUrlPath,
   RoutedMainTab,
+  stripBasePath,
   TAB_BASE_PATHS,
 } from './utils/router';
 import { ImageLightboxModal } from './components/ImageLightboxModal';
@@ -573,8 +574,8 @@ export function App() {
   const applyLocationFromBrowser = useCallback(() => {
     if (typeof window === 'undefined') return;
     const { pathname, search } = window.location;
-    if (pathname === '/' && !search) {
-      window.history.replaceState({}, '', '/chien-tranh');
+    if (stripBasePath(pathname) === '/' && !search) {
+      pushUrlPath('/chien-tranh', true);
     }
     const effectivePath =
       window.location.pathname + window.location.search;

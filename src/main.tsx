@@ -20,10 +20,12 @@ if (typeof window !== 'undefined') {
   );
 
   // Register offline/cache Service Worker in production builds
-  const isProd = Boolean((import.meta as ImportMeta & { env?: { PROD?: boolean } }).env?.PROD);
+  const metaEnv = (import.meta as ImportMeta & { env?: { PROD?: boolean; BASE_URL?: string } }).env;
+  const isProd = Boolean(metaEnv?.PROD);
+  const baseUrl = metaEnv?.BASE_URL || '/';
   if (isProd && 'serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
+      navigator.serviceWorker.register(`${baseUrl}sw.js`).catch(() => {});
     });
   }
 }

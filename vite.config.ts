@@ -76,8 +76,38 @@ function worldHistoryPostgresPlugin(): Plugin {
   };
 }
 
+const IS_GH_PAGES = process.env.GITHUB_PAGES === 'true';
+const GH_PAGES_BASE = '/lich-su-the-gioi/';
+
+function githubPagesSpaPlugin(): Plugin {
+  return {
+    name: 'github-pages-spa-assets',
+    apply: 'build',
+    generateBundle(_options, bundle) {
+      if (!IS_GH_PAGES) return;
+      const prefix = GH_PAGES_BASE.replace(/\/+$/, '');
+      for (const item of Object.values(bundle)) {
+        if (item.type === 'chunk') {
+          item.code = item.code
+            .replace(/(['"`])\/images\//g, `$1${prefix}/images/`)
+            .replace(/(['"`])\/data\//g, `$1${prefix}/data/`);
+        }
+      }
+      const indexAsset = bundle['index.html'];
+      if (indexAsset && indexAsset.type === 'asset') {
+        this.emitFile({
+          type: 'asset',
+          fileName: '404.html',
+          source: indexAsset.source,
+        });
+      }
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), worldHistoryPostgresPlugin()],
+  base: IS_GH_PAGES ? GH_PAGES_BASE : '/',
+  plugins: [react(), tailwindcss(), worldHistoryPostgresPlugin(), githubPagesSpaPlugin()],
   server: {
     port: 5173,
     open: false,

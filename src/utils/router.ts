@@ -180,11 +180,27 @@ export const ALL_FEATURE_ROUTES: SitemapRouteEntry[] = [
   { path: '/flashcards', label: 'Flashcards Ôn Thi Lịch Sử', group: 'Công cụ Phân tích & Tương tác' },
 ];
 
+export function getRouterBasePath(): string {
+  const base =
+    (import.meta as ImportMeta & { env?: { BASE_URL?: string } }).env
+      ?.BASE_URL || '/';
+  return base.replace(/\/+$/, '');
+}
+
+export function stripBasePath(pathname: string): string {
+  const base = getRouterBasePath();
+  if (base && pathname.startsWith(base)) {
+    return pathname.slice(base.length) || '/';
+  }
+  return pathname;
+}
+
 export function parseLocationToRoute(
   pathname: string,
   search: string
 ): ParsedAppRoute {
-  const cleanPath = pathname.replace(/\/+$/, '') || '/';
+  const stripped = stripBasePath(pathname);
+  const cleanPath = stripped.replace(/\/+$/, '') || '/';
   const segs = cleanPath
     .split('/')
     .filter(Boolean)
@@ -456,12 +472,18 @@ export function parseLocationToRoute(
 
 export function pushUrlPath(path: string, replace = false) {
   if (typeof window === 'undefined') return;
+  const base = getRouterBasePath();
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  const fullPath =
+    base && !normalized.startsWith(`${base}/`) && normalized !== base
+      ? `${base}${normalized}`
+      : normalized;
   const current = window.location.pathname + window.location.search;
-  if (current === path) return;
+  if (current === fullPath) return;
   if (replace) {
-    window.history.replaceState({}, '', path);
+    window.history.replaceState({}, '', fullPath);
   } else {
-    window.history.pushState({}, '', path);
+    window.history.pushState({}, '', fullPath);
   }
   window.dispatchEvent(new CustomEvent('chronos-route-changed'));
 }
